@@ -2,6 +2,7 @@
 \usepackage{../Estilos/BeamerMAF}
 \usepackage{../Estilos/ColoresLatex}
 \usepackage[absolute, overlay]{textpos}
+\usetikzlibrary{arrows.meta, shapes.arrows}
 
 \input{../Preambulos/preambulo_Beamer_Copenhagen_wolverine}
 
@@ -15,8 +16,9 @@
 \date{}
 
 \title{\large{Funciones de Hermite}}
-\subtitle{Tema 4 - Funciones Especiales}
+\subtitle{Tema 5 - Funciones Especiales}
 \author{M. en C. Gustavo Contreras Mayén}
+\date{Noviembre de 2026}
 
 \resetcounteronoverlays{saveenumi}
 
@@ -81,7 +83,49 @@ Podemos considerar que cualquier potencial es \textocolor{ao}{aproximadamente} p
 \frametitle{Aproximación del potencial}
 \begin{figure}[H]
     \centering
-    \includegraphics[scale=0.4]{Imagenes/Potencial_arbitrario.png}
+    % \includegraphics[width=0.75\linewidth]{Imagenes/Potencial_arbitrario.png}
+    \begin{tikzpicture}[>=Stealth]
+
+        % Parámetros del mínimo local y la parábola de aproximación
+        \def\xzero{2.6}
+        \def\yzero{0.85}
+        \def\a{1.15}
+
+        % Ejes coordenados
+        \draw[line width=0.6pt, ->] (-3.1, 0) -- (7.4, 0) node[below left, yshift=-2pt] {$x$};
+        \draw[line width=0.6pt, ->] (0, -0.55) -- (0, 4.5) node[left, xshift=-2pt] {$V(x)$};
+
+        % Marca y etiqueta de x_0
+        \draw[line width=0.6pt] (\xzero, -0.1) -- (\xzero, 0.1);
+        \node[below] at (\xzero, -0.15) {$x_0$};
+
+        % Parábola discontinua (aproximación cuadrática alrededor de x_0)
+        \draw[dashed, line width=0.55pt, domain=0.88:4.32, samples=80]
+            plot (\x, {\yzero + \a*(\x - \xzero)^2});
+
+        % Curva gruesa del potencial arbitrario V(x)
+        % Tramo izquierdo hasta el inicio de la región cuadrática
+        \draw[line width=1.6pt, line cap=round]
+            (-2.45, 1.15)
+            .. controls (-2.15, 1.48) and (-1.98, 1.62) .. (-1.85, 1.55)
+            .. controls (-1.70, 1.45) and (-1.62, 1.22) .. (-1.42, 1.25)
+            .. controls (-1.05, 1.32) and (-0.45, 2.15) .. (0, 2.45)
+            .. controls (0.20, 2.58) and (0.32, 2.63) .. (0.48, 2.62)
+            .. controls (0.85, 2.58) and (1.32, 2.22) .. (1.65, {\yzero + \a*(1.65 - \xzero)^2});
+
+        % Tramo central que coincide exactamente con la parábola alrededor de x_0
+        \draw[line width=1.6pt, domain=1.65:3.55, samples=50]
+            plot (\x, {\yzero + \a*(\x - \xzero)^2});
+
+        % Tramo derecho saliendo de la región cuadrática
+        \draw[line width=1.6pt, line cap=round]
+            (3.55, {\yzero + \a*(3.55 - \xzero)^2})
+            .. controls (3.78, 2.02) and (3.96, 2.06) .. (4.15, 1.98)
+            .. controls (4.35, 1.90) and (4.48, 1.80) .. (4.70, 1.85)
+            .. controls (5.15, 1.98) and (5.80, 2.92) .. (6.22, 2.95)
+            .. controls (6.36, 2.95) and (6.45, 2.88) .. (6.52, 2.80);
+
+    \end{tikzpicture}
     \caption{Aproximación parabólica (curva sesgada) en un potencial arbitrario, en la vecindad de un mínimo local.}
     \label{fig:figura_001}
 \end{figure}
@@ -248,8 +292,8 @@ En nuestro caso del oscilador cuántico, tenemos:
 \pause
 \begin{eqnarray*}
 \begin{aligned}
-&a_{-} \, a_{+} \, f(x) =  \\[0.5em]
-&\dfrac{1}{2 m} \left( \dfrac{\hbar}{i} \dv{x} - i \, m \, \omega \, x \right) \left( \dfrac{\hbar}{i} \dv{x} + i \, m \, \omega \, x \right) \, f(x) = \\[1em] \pause
+&a_{-} \, a_{+} \, f (x) =  \\[0.5em]
+&\dfrac{1}{2 m} \left( \dfrac{\hbar}{i} \dv{x} - i \, m \, \omega \, x \right) \left( \dfrac{\hbar}{i} \dv{x} + i \, m \, \omega \, x \right) \, f (x) = \\[1em] \pause
 &= \dfrac{1}{2 m} \left( \dfrac{\hbar}{i} \dv{x} - i \, m \, \omega \, x \right) \left( \dfrac{\hbar}{i} \dv{f}{x} + i \, m \, \omega \, x \, f \right) =
 \end{aligned}
 \end{eqnarray*}
@@ -378,7 +422,81 @@ La \enquote{escalera} de estados se ilustra en la figura (\ref{fig:figura_002}).
 \begin{frame}[plain]
 \begin{figure}[H]
     \centering
-    \includegraphics[scale=0.55]{Imagenes/Operadores_escalera.png}
+    % \includegraphics[width=0.5\linewidth]{Imagenes/Operadores_escalera.png}
+    \begin{tikzpicture}[
+        thick,
+        >=Stealth,
+        ladder/.style={line width=0.8pt},
+        blockarrow/.style={
+            draw,
+            densely dashed,
+            line width=0.6pt,
+            single arrow,
+            minimum height=1.05cm,
+            minimum width=0.45cm,
+            single arrow head extend=0.12cm
+        },
+        scale=0.75
+    ]
+
+    % Definición de coordenadas horizontales para los rieles de la escalera
+    \def\xL{0}
+    \def\xR{2.6}
+    \def\xMid{1.3}
+
+    % Eje vertical superior de Energía (E)
+    \draw[->] (\xMid, 5.1) -- (\xMid, 6.2) node[right] {$E$};
+
+    % Flecha ancha discontinua superior (a_+)
+    \node[blockarrow, rotate=90, anchor=west] at (\xMid, 3.6) {};
+    \node[right] at (\xMid + 0.3, 4.15) {$a_+$};
+
+    % Peldaños superiores y central
+    \draw[ladder] (\xL, 3.6) -- (\xR, 3.6);
+    \node[left]  at (\xL - 0.1, 3.6) {$E + 3\hbar\omega$};
+    \node[right] at (\xR + 0.1, 3.6) {$a_+^3\psi$};
+
+    \draw[ladder] (\xL, 2.7) -- (\xR, 2.7);
+    \node[left]  at (\xL - 0.1, 2.7) {$E + 2\hbar\omega$};
+    \node[right] at (\xR + 0.1, 2.7) {$a_+^2\psi$};
+
+    \draw[ladder] (\xL, 1.8) -- (\xR, 1.8);
+    \node[left]  at (\xL - 0.1, 1.8) {$E + \hbar\omega$};
+    \node[right] at (\xR + 0.1, 1.8) {$a_+\psi$};
+
+    \draw[ladder] (\xL, 0.9) -- (\xR, 0.9);
+    \node[left]  at (\xL - 0.1, 0.9) {$E$};
+    \node[right] at (\xR + 0.1, 0.9) {$\psi$};
+
+    \draw[ladder] (\xL, 0.0) -- (\xR, 0.0);
+    \node[left]  at (\xL - 0.1, 0.0) {$E - \hbar\omega$};
+    \node[right] at (\xR + 0.1, 0.0) {$a_-\psi$};
+
+    \draw[ladder] (\xL, -0.9) -- (\xR, -0.9);
+    \node[left]  at (\xL - 0.1, -0.9) {$E - 2\hbar\omega$};
+    \node[right] at (\xR + 0.1, -0.9) {$a_-^2\psi$};
+
+    % Flecha ancha discontinua inferior (a_-)
+    \node[blockarrow, rotate=-90, anchor=west] at (\xMid, -0.9) {};
+    \node[right] at (\xMid + 0.3, -1.45) {$a_-$};
+
+    % Peldaño del estado base (E_0)
+    \draw[ladder] (\xL, -3.4) -- (\xR, -3.4);
+    \node[left]  at (\xL - 0.1, -3.4) {$E_0$};
+    \node[right] at (\xR + 0.1, -3.4) {$\psi_0$};
+
+    % Rieles verticales de la escalera (con sección discontinua intermedia)
+    % Riel izquierdo
+    \draw[ladder] (\xL, 4.4) -- (\xL, -1.9);
+    \draw[ladder, densely dashed] (\xL, -1.9) -- (\xL, -2.6);
+    \draw[ladder] (\xL, -2.6) -- (\xL, -4.1);
+
+    % Riel derecho
+    \draw[ladder] (\xR, 4.4) -- (\xR, -1.9);
+    \draw[ladder, densely dashed] (\xR, -1.9) -- (\xR, -2.6);
+    \draw[ladder] (\xR, -2.6) -- (\xR, -4.1);
+
+    \end{tikzpicture}
     \caption{Escalera de estados estacionarios para el oscilador armónico.}
     \label{fig:figura_002}
 \end{figure}
