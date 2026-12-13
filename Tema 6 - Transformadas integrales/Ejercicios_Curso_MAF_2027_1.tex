@@ -1,0 +1,239 @@
+\documentclass[hidelinks,12pt]{article}
+\usepackage[left=0.25cm,top=1cm,right=0.25cm,bottom=1cm]{geometry}
+%\usepackage[landscape]{geometry}
+\textwidth = 20cm
+\hoffset = -1cm
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla, es-lcroman]{babel}
+\usepackage[autostyle,spanish=mexican]{csquotes}
+\usepackage[tbtags]{amsmath}
+\usepackage{nccmath}
+\usepackage{amsthm, bm}
+\usepackage{amssymb}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{subfig}
+\usepackage{caption}
+%\usepackage{subcaption}
+\usepackage{standalone}
+\graphicspath{{Imagenes/}{../Imagenes/}}
+\usepackage[outdir=./Imagenes/]{epstopdf}
+\usepackage{siunitx}
+\usepackage{physics}
+\usepackage{color}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{multirow}
+%\usepackage{milista}
+\usepackage{anyfontsize}
+\usepackage{anysize}
+%\usepackage{enumerate}
+\usepackage[shortlabels]{enumitem}
+\setlist[enumerate,1]{label=\thesubsection.\arabic*), leftmargin=*}
+\usepackage{capt-of}
+\usepackage{bm}
+\usepackage{mdframed}
+\usepackage{relsize}
+\usepackage{placeins}
+\usepackage{empheq}
+\usepackage{cancel}
+\usepackage{pdfpages}
+\usepackage{wrapfig}
+\usepackage[flushleft]{threeparttable}
+\usepackage{makecell}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{bigints}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{scalerel}
+\usepackage{pgfplots}
+\usepackage{pdflscape}
+\usepackage{enumitem}
+\pgfplotsset{compat=1.16}
+\spanishdecimal{.}
+\renewcommand{\baselinestretch}{1.5}
+\renewcommand{\labelenumii}{\arabic{enumi}.\arabic{enumii}}
+\renewcommand{\labelenumiii}{\arabic{enumi}.\arabic{enumii}.\arabic{enumiii}}
+
+\newcommand{\ptilde}[1]{\ensuremath{{#1}^{\prime}}}
+\newcommand{\stilde}[1]{\ensuremath{{#1}^{\prime \prime}}}
+\newcommand{\ttilde}[1]{\ensuremath{{#1}^{\prime \prime \prime}}}
+\newcommand{\ntilde}[2]{\ensuremath{{#1}^{(#2)}}}
+\newcommand{\pderivada}[1]{\ensuremath{{#1}^{\prime}}}
+\newcommand{\sderivada}[1]{\ensuremath{{#1}^{\prime \prime}}}
+\newcommand{\tderivada}[1]{\ensuremath{{#1}^{\prime \prime \prime}}}
+\newcommand{\nderivada}[2]{\ensuremath{{#1}^{(#2)}}}
+
+
+\newtheorem{defi}{{\it Definición}}[section]
+\newtheorem{teo}{{\it Teorema}}[section]
+\newtheorem{ejemplo}{{\it Ejemplo}}[section]
+\newtheorem{propiedad}{{\it Propiedad}}[section]
+\newtheorem{lema}{{\it Lema}}[section]
+\newtheorem{cor}{Corolario}
+\newtheorem{ejer}{Ejercicio}[section]
+
+\newlist{milista}{enumerate}{2}
+\setlist[milista,1]{label=\arabic*)}
+\setlist[milista,2]{label=\arabic{milistai}.\arabic*)}
+\newlength{\depthofsumsign}
+\setlength{\depthofsumsign}{\depthof{$\sum$}}
+\newcommand{\nsum}[1][1.4]{% only for \displaystyle
+    \mathop{%
+        \raisebox
+            {-#1\depthofsumsign+1\depthofsumsign}
+            {\scalebox
+                {#1}
+                {$\displaystyle\sum$}%
+            }
+    }
+}
+\def\scaleint#1{\vcenter{\hbox{\scaleto[3ex]{\displaystyle\int}{#1}}}}
+\def\scaleoint#1{\vcenter{\hbox{\scaleto[3ex]{\displaystyle\oint}{#1}}}}
+\def\scaleiint#1{\vcenter{\hbox{\scaleto[3ex]{\displaystyle\iint}{#1}}}}
+\def\scaleiiint#1{\vcenter{\hbox{\scaleto[3ex]{\displaystyle\iiint}{#1}}}}
+\def\bs{\mkern-12mu}
+
+\newcommand{\Cancel}[2][black]{{\color{#1}\cancel{\color{black}#2}}}
+
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+\ExplSyntaxOn
+\msg_redirect_name:nnn { siunitx } { physics-pkg } { none }
+\ExplSyntaxOff
+
+\title{\vspace{-2cm}Ejercicios \\ \large {Matemáticas Avanzadas de la Física} \vspace{-3ex}}
+\author{M. en C. Gustavo Contreras Mayén}
+\date{ }
+
+\begin{document}
+\vspace{-4cm}
+\maketitle
+\fontsize{14}{14}\selectfont
+
+\textbf{Indicaciones:}
+
+Para la resolución de cada ejercicio, deberán presentar el desarrollo detallado del procedimiento, incluyendo las operaciones algebraicas, las expresiones matemáticas y las justificaciones necesarias para comprender cómo se obtiene cada resultado. No será suficiente presentar únicamente las respuestas finales.
+\par
+Se recomienda apoyarse en las notas y presentaciones compartidas previamente en Classroom, ya que en ellas se encuentran las definiciones, propiedades y procedimientos que hemos revisado durante las sesiones.
+\par
+\noindent
+\textbf{Fecha límite de entrega: martes 29 de diciembre.}
+
+\section{Funciones especiales.}
+
+\subsection{Funciones de Legendre.}
+
+\begin{enumerate}
+    %Ref. Arfken (2006) 12.1.3
+    \item Demuestra que el potencial electrostático producido por una carga $q$ en $z = a$ para $r < a$ es:
+    \begin{align*}
+        \varphi(\vb{r}) = \dfrac{q}{4 \pi \epsilon_{0} a} \, \nsum_{n=0}^{\infty} \left( \dfrac{r}{a} \right)^{n} \, P_{n}(\cos \theta)
+    \end{align*}
+    \item Una esfera conductora de calor de radio $a$ está compuesta por dos hemisferios con un espacio infinitesimal aislante entre ellos, como se muestra en la figura (\ref{fig:figura2}).
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale=0.9]{Imagenes/esfera1.eps}
+        \caption{Los hemisferios de la esfera interior se encuentran a diferentes temperatura.}
+        \label{fig:figura2}
+    \end{figure}
+    Las mitades superior e inferior de la esfera están en contacto con baños térmicos de temperaturas $+ T_{1}$ y $-T_{1}$, respectivamente. La esfera de radio $a$ está dentro de otra esfera conductora de calor de radio $b$ con una temperatura $T_{2}$.
+    
+    Calcula la temperatura:
+    \begin{enumerate}[label=\alph*)]
+        \item Dentro de la esfera interior,
+        \item En la región entre las dos esferas, y
+        \item Por fuera de la esfera exterior.
+    \end{enumerate}
+    %Ref. Boas (20059 Chapter 12. Problems 10, 12)
+    \item Expande en términos de una serie con Polinomios de Legendre los siguientes polinomios:
+    \begin{enumerate}[label=\alph*)]
+        \item $3 \, x^{2} + x - 1$
+        \item $x - x^{3}$
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Funciones de Hermite.}
+
+%Ref. Arfken(2006) 13.1.10
+\begin{enumerate}
+    \item Demuestra que:
+    \begin{align*}
+        \scaleint{6ex}_{\bs - \infty}^{\infty} x^{2} \, e^{-x^{2}} \, H_{n}(x) \, H_{n}(x) \dd{x} = \pi^{\frac{1}{2}} \, 2^{n} \, n! \, \bigg( n + \dfrac{1}{2} \bigg)
+    \end{align*}
+    Esta integral se presenta en el cálculo del desplazamiento medio cuadrado del oscilador armónico cuántico.
+\end{enumerate}
+
+\subsection{Funciones Chebyshev.}
+
+%Ref. Mason (2003) Chebyshev polynomials
+Los polinomios de Chebyshev están definidos en el intervalo $[- 1, 1]$, siendo posible definirlos en cualquier rango finito $[a, b]$ para la variable $x$, haciendo que éste rango corresponda al rango $[-1, 1]$ con una nueva variable $s$, ocupando la siguiente transformación lineal:
+\begin{align*}
+    s = \dfrac{2 \, x - (a + b)}{(b - a)}
+\end{align*}
+Por lo que los polinomios de Chebyshev de primer tipo ajustados al intervalo $[a, b]$ son $T_{n} (s)$, de manera similar se hace el ajuste para los polinomios de segundo tipo  $U_{n} (s)$.
+\begin{enumerate}
+    \item Desarrolla la expresión para los polinomios de Chebyshev de primer tipo de grados $0, 1, 2, 3, 4$ ajustados al rango $[-4, 6]$ para $x$.
+\end{enumerate}
+
+\subsection{Función hipergeométrica.}
+
+    Demuestra que los siguiente polinomios transformados a funciones hipergeométricas con argumento $x^{2}$, son:
+    \begin{enumerate}
+    %Ref. Arfken (2006) 13.4.3(a)
+    \item $T_{2n} (x) = (-1)^{n} \, \, {}_{2}F_{1} \bigg(-n, n; \dfrac{1}{2}; x^{2} \bigg)$
+    %ref. Arfken (2006) 13.4.3(d)
+    \item $x^{-1} \, U_{2n+1} (x) = (-1)^{n} \, (2 \, n + 2) \, \, {}_{2}F_{1} \bigg(-n, n + 2; \dfrac{3}{2}; x^{2} \bigg)$
+    \end{enumerate}
+
+\section{Transformadas Integrales.}
+
+\subsection{Transformadas de Fourier.}
+
+\begin{enumerate}
+    %Ref. Patra Example 1.5
+    \item Calcula la Transformada de Fourier de:
+    \begin{align*}
+        f (x) = \begin{cases}
+        1 - x^{2}, & \abs{x} \leq 1 \\
+        0, & \abs{x} > 1
+    \end{cases}
+    \end{align*}
+    Y con ese resultado, evalúa la siguiente integral:
+    \begin{align*}
+        \scaleint{6ex}_{\bs0}^{\infty} \dfrac{x \, \cos x - \sin x}{x^{3}} \, \cos \dfrac{x}{2} \dd{x}
+    \end{align*}
+    
+    %Ref. Patra Example 1.12
+    \item Con las siguientes funciones:
+    \begin{align*}
+        g (x) = e^{-a x} \hspace{2cm} f (x) = \begin{cases}
+        1, & 0 < x < a \\
+        0, & x > a
+    \end{cases} 
+    \end{align*}
+    y con la relación de Parseval pertinente, demuestra que:
+    \begin{align*}
+        \scaleint{6ex}_{\bs 0}^{\infty} \dfrac{\sin a t}{t (a^{2} + t^{2})} \dd{t} = \dfrac{\pi}{2} \, \dfrac{1 - \exp(-a^{2})}{a^{2}}
+    \end{align*}
+\end{enumerate}
+
+\subsection{Transformada de Laplace.}
+
+\begin{enumerate}
+    \item Calcula la TL de la siguiente función:
+    \begin{align*}
+        f (t) = \begin{cases}
+        0, & 0 < t < 1 \\
+        (t - 1)^{2}, & t > 1
+    \end{cases}
+    \end{align*}
+    \item Ocupando la Transformada de Laplace resuelve la siguiente ecuación diferencial:
+    \begin{align*}
+        \dv[2]{x}{t} + 9 \, x = \cos 2 \, t
+    \end{align*}
+    sujeta a las siguientes condiciones $x (0) =  1$, $x \bigg( \dfrac{\pi}{2} \bigg) = -1$
+\end{enumerate}
+
+\end{document}

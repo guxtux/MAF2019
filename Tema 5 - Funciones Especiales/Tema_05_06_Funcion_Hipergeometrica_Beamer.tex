@@ -1,0 +1,1080 @@
+\documentclass[12pt]{beamer}
+\usepackage{../Estilos/BeamerMAF}
+\usepackage{../Estilos/ColoresLatex}
+\input{../Preambulos/preambulo_Beamer_Frankfurt_beaver}
+
+\setbeamercolor{section in foot}{bg=forestgreen(web), fg=white}
+\setbeamercolor{subsection in foot}{bg=frenchlilac, fg=white}
+\setbeamercolor{date in foot}{bg=blue, fg=white}
+
+\makeatletter
+\setbeamertemplate{footline}
+{
+\leavevmode%
+\hbox{%
+\begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{section in foot}%
+  \usebeamerfont{section in foot} \insertsection
+\end{beamercolorbox}%
+\begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{subsection in foot}%
+  \usebeamerfont{subsection in foot}  \insertsubsection
+\end{beamercolorbox}%
+\begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+  \usebeamerfont{date in head/foot} \insertshortdate{} \hspace*{1.5em}
+  \insertframenumber{} / \inserttotalframenumber \hspace*{2ex} 
+\end{beamercolorbox}}%
+\vskip0pt%
+}
+\makeatother
+% \usefonttheme{serif}
+\setbeamercolor{frametitle}{bg=lavenderblue}
+\resetcounteronoverlays{saveenumi}
+
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+\ExplSyntaxOn
+\msg_redirect_name:nnn { siunitx } { physics-pkg } { none }
+\ExplSyntaxOff
+
+\title{La función hipergeométrica}
+\subtitle{Tema 5 - Funciones especiales II}
+\author{M. en C. Gustavo Contreras Mayén}
+\date{\today}
+
+\resetcounteronoverlays{saveenumi}
+
+\begin{document}
+\maketitle
+\fontsize{14}{14}\selectfont
+\spanishdecimal{.}
+
+\section*{Contenido}
+\frame[allowframebreaks]{\frametitle{Contenido} \tableofcontents[currentsection, hideallsubsections]}
+
+%Referencia Riley 18.10 Hipergeometric functions
+\section{Funciones hipergeométricas}
+\frame[allowframebreaks]{\frametitle{Temas a revisar} \tableofcontents[currentsection, hideothersubsections]}
+\subsection{La ecuación diferencial}
+
+\begin{frame}
+\frametitle{La ecuación diferencial}
+La ecuación diferencial hipergeométrica tiene la forma:
+\pause
+\begin{align}
+x (1 - x) \, \sderivada{y} + \big[ c - (a + b - 1) \, x \big] \, \pderivada{y} -  a \, b \, y = 0
+\label{eq:ecuacion_18_136}
+\end{align}
+que tiene tres puntos singulares regulares, en $x = 0, 1, \infty$, pero sin singularidades esenciales. Los parámetros $a$, $b$ y $c$ son números reales.
+\end{frame}
+\begin{frame}
+\frametitle{Similitud con otras EDO}
+En la revisión previa sobre las funciones de Legendre, las funciones de Legendre asociadas y las funciones de Chebyshev, se observó que en cada caso la ecuación diferencial de segundo orden correspondiente tenía tres puntos singulares regulares, en $x = -1, 1 , \infty$, y sin singularidades esenciales.
+\end{frame}
+\begin{frame}
+\frametitle{Similitud con otras EDO}
+La ecuación hipergeométrica puede, de hecho, considerarse como la \textocolor{cobalt}{forma canónica} de las ecuaciones diferenciales de segundo orden con este número de singularidades.
+\end{frame}
+\begin{frame}
+\frametitle{Significado de forma canónica}
+Afirmar que la ecuación hipergeométrica constituye una \textocolor{cobalt}{forma canónica} significa que representa una ecuación diferencial de referencia, a la cual puede reducirse una amplia familia de ecuaciones diferenciales lineales de segundo orden mediante cambios apropiados de variable independiente y dependiente.
+\end{frame}
+\begin{frame}
+\frametitle{Significado de forma canónica}
+Esta idea es particularmente importante en Física Matemática, porque permite reconocer que ecuaciones diferenciales que aparentemente son diferentes pueden compartir una misma estructura matemática y, por tanto, sus soluciones pueden expresarse mediante una misma familia de funciones especiales.
+\end{frame}
+\begin{frame}
+\frametitle{Ajustando las ED}
+Se puede demostrar que, al hacer los cambios apropiados de las variables independientes y dependientes, cualquier ecuación diferencial de segundo orden con tres singularidades regulares se puede transformar en la ecuación hipergeométrica (\ref{eq:ecuacion_18_136}) con las singularidades en $x= -1 , 1, \infty$.
+\end{frame}
+\begin{frame}
+\frametitle{Ajustando las ED}
+Como se discutirá a continuación, esto permite que las funciones de Legendre, las funciones de Legendre asociadas y las funciones de Chebyshev, por ejemplo, se escriban como \textocolor{red}{casos particulares de funciones hipergeométricas}, que son las soluciones a la ec. (\ref{eq:ecuacion_18_136}).
+\end{frame}
+\begin{frame}
+\frametitle{Desarrollando la solución}
+Ya que el punto $x = 0$ es una singularidad regular de la ec. (\ref{eq:ecuacion_18_136}), podemos encontrar al menos una solución en una forma de serie de Frobenius:
+\pause
+\begin{align}
+y (x) = \nsum_{0}^{\infty} a_{n} \, x^{n+\sigma}
+\label{eq:ecuacion_18_137}
+\end{align}
+\end{frame}
+\begin{frame}
+\frametitle{Desarrollando la solución}
+Sustituyendo esta serie en la ec. (\ref{eq:ecuacion_18_136}) para luego dividir entre $x^{\sigma-1}$, se obtiene:
+\pause
+\begin{align}
+\begin{aligned}[b]
+&\nsum_{n=0}^{\infty} \big[ (1 - x)(n + \sigma)(n + \sigma - 1) + \\[0.5em]
+&+ \big[ c - (a + b + 1) \, x] \, (n + \sigma) - a \, b \, x \big] a_{n} \, x^{n} = 0
+\end{aligned}
+\label{eq:ecuacion_18_138}
+\end{align}
+\end{frame}
+\begin{frame}
+\frametitle{Desarrollando la solución}
+Estableciendo $x = 0$, de modo que solo quede el término $n = 0$, obtenemos la ecuación de índices:
+\begin{align*}
+\sigma (\sigma - 1) + c \, \sigma = 0
+\end{align*}
+que tiene las raíces $\sigma = 0$ y $\sigma = 1 - c$.
+\\
+\bigskip
+\pause
+Por tanto, siempre que $c$ no sea un número entero, se pueden obtener dos soluciones linealmente independientes de la ecuación hipergeométrica en la forma (\ref{eq:ecuacion_18_137}).
+\end{frame}
+\begin{frame}
+\frametitle{Desarrollando la solución}
+Para $\sigma = 0$, la solución correspondiente es una serie de potencias simple. \pause Sustituyendo $\sigma = 0$ en la ec. (\ref{eq:ecuacion_18_138}) y exigiendo que el coeficiente de $x^{n}$ se anule, encontramos la relación de recurrencia:
+\pause
+\begin{align}
+\begin{aligned}
+&n \big[ (n - 1) + c \big] \, a_{n} - \big[ (n - 1)(a + b + n - 1) + \\[0.5em]
+&+ a \, b \big] \, a_{n-1} = 0
+\end{aligned}
+\label{eq:ecuacion_18_139}
+\end{align}
+\end{frame}
+\begin{frame}
+\frametitle{Desarrollando la solución}
+Que al simplificar y reemplazar $n$ por $n + 1$, nos lleva a la relación de recurrencia:
+\pause
+\begin{align}
+a_{n+1} = \dfrac{(a + n)(b + n)}{(n + 1)(c + n)} \, a_{n}
+\label{eq:ecuacion_18_140}
+\end{align}
+Es convencional hacer la elección simple de $a_{0} = 1$.
+\end{frame}
+\begin{frame}
+\frametitle{Desarrollando la solución}
+Por lo tanto, siempre que $c$ no sea un número entero negativo o cero, podemos escribir la solución de la siguiente manera:
+\end{frame}
+\begin{frame}
+\frametitle{Encontrando la solución}
+\vspace{-1cm}
+\begin{align}
+&F (a, b, c; x) = \nonumber \\[0.5em]
+&= 1 + \dfrac{a \, b}{c} \, \dfrac{x}{1!} +  \dfrac{a (a + 1)\, b (b + 1)}{c (c + 1)} \, \dfrac{x^{2}}{2!} + \ldots \label{eq:ecuacion_18_141} \\[0.5em]
+&= \dfrac{\Gamma (c)}{\Gamma (a) \, \Gamma (b)} \nsum_{n=0}^{\infty} \dfrac{\Gamma (a + n) \, \Gamma (b + n)}{\Gamma (c + n)} \, \dfrac{x^{n}}{n!} \label{eq:ecuacion_18_142}
+\end{align}
+donde $F(a, b, x; x)$ se le conoce como la \emph{función hipergeométrica} o \emph{serie hipergeométrica}.
+\end{frame}
+\begin{frame}
+\frametitle{Convergencia de la solución}
+Es sencillo demostrar que la serie hipergeométrica converge en el rango $\abs{x} < 1$.
+\\
+\bigskip
+\pause
+También converge en $x = 1$ si $ c > a + b$ y en $x = -1$ si $c > a + b - 1$. \pause También observamos que $F (a, b, c; x)$ es simétrico en los parámetros $a$ y $b$, es decir, $F (a, b, c; x) = F (b, a, c; x)$.
+\end{frame}
+\begin{frame}
+\frametitle{Solución parcial a la ED}
+La función hipergeométrica $y (x) = F (a, b, c; x)$ claramente no es la solución general de la ecuación hipergeométrica (\ref{eq:ecuacion_18_136}), \pause ya que también debemos considerar la segunda raíz de la ecuación de índices.
+\end{frame}
+\begin{frame}
+\frametitle{Segunda solución}
+Sustituyendo la raíz $\sigma = 1 - c$ en la ec.  (\ref{eq:ecuacion_18_138}) y exigiendo que el coeficiente de $x^{n}$ se anule, encontramos que debemos tener:
+\pause
+\begin{align*}
+n(n + 1 - c) \, a_{n} &- \big[ (n - c)(a + b + n - c) + \\[0.5em]
+&+ a \, b \big] \, a_{n-1} = 0
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Segunda solución}
+Que, al comparar con la ec. (\ref{eq:ecuacion_18_139}) y al reemplazar $n$ por $n + 1$, se obtiene la relación de recurrencia:
+\pause
+\begin{align*}
+a_{n+1} = \dfrac{(a - c + 1 + n)(b -c + 1 + n)}{(n + 1)(2 - c + n)} \, a_{n}
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Segunda solución}
+Vemos que esta relación de recurrencia tiene la misma forma que la ec. (\ref{eq:ecuacion_18_140}) si se hacen los reemplazos $a \to a - c + 1$, $b \to b - c + 1$ y $c \to 2 - c$.
+\end{frame}
+\begin{frame}
+\frametitle{Solución general}
+Por lo tanto, siempre que $c$, $a - b$ y $c - a - b$ sean no enteros, la solución general de la ecuación hipergeométrica, válida para el intervalo $\abs{x} < 1$, puede escribirse como:
+\end{frame}
+\begin{frame}
+\frametitle{Solución general}
+\begin{align}
+\begin{aligned}
+y (x) &= A \, F (a, b, c; x) + \\[0.5em]
+&+ B \, x^{1-c} \, F (a - c + 1, b - c + 1, 2 - c; x)
+\end{aligned}
+\label{eq:ecuacion_18_143}
+\end{align}
+donde $A$ y $B$ son constantes arbitrarias que quedarán determinadas por las condiciones de frontera en la solución. Si la solución es solución en $x = 0$, se requiere que $B = 0$.
+\end{frame}
+
+\section{Propiedades}
+\frame[allowframebreaks]{\frametitle{Temas a revisar} \tableofcontents[currentsection, hideothersubsections]}
+
+\begin{frame}
+\frametitle{Consideración importante}
+Dado que la ecuación hipergeométrica es de naturaleza tan general, no es factible presentar una descripción completa de las funciones hipergeométricas.
+\\
+\bigskip
+\pause
+No obstante, aquí se presentan algunas de sus propiedades más importantes.
+\end{frame}
+
+\subsection{Casos especiales}
+
+\begin{frame}
+\frametitle{Representación general}
+Como se mencionó anteriormente, la naturaleza general de la ecuación hipergeométrica nos permite escribir una gran cantidad de funciones elementales en términos de las funciones hipergeométricas $F (a, b, c; x)$.
+\end{frame}
+\begin{frame}
+\frametitle{Representación general}
+Tales representaciones pueden hacerse directamente a partir de la expansión de la serie (\ref{eq:ecuacion_18_142}) o mediante la transformación de la ecuación hipergeométrica en una ecuación más familiar, cuyas soluciones ya se conocen.
+\end{frame}
+\begin{frame}
+\frametitle{Casos especiales}
+Algunos ejemplos particulares de casos especiales bien conocidos de la función hipergeométrica son los siguientes:
+\pause
+\begin{align*}
+&F (a, b, b; x) = (1 - x)^{-a} \\[0.5em]
+&F (1, 1, 2,; -x) = x^{-1} \, \ln (1 + x) \\[0.5em]
+&\lim\limits_{m \to \infty} F \left(1, m, 1; \dfrac{x}{m}\right) = e^{x} \\[0.5em]
+&F \left( \dfrac{1}{2}, -\dfrac{1}{2}, \dfrac{1}{2}; \sin^{2} \, x \right) = \cos x
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Casos especiales}
+\begin{align*}
+&F \left( \dfrac{1}{2}, p, p; \sin^{2} x \right) = \sec x \\[0.5em]
+&F \left( \dfrac{1}{2}, \dfrac{1}{2}, \dfrac{3}{2}; x^{2} \right) = x^{-1} \, \sin^{-1} \, x \\[0.5em]
+&F (1, 1, 2,; -x) = x^{-1} \, \ln (1 + x)
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Casos especiales}
+\begin{align*}
+&F \left( \dfrac{1}{2}, 1, \dfrac{3}{2}; x^{2} \right) = \dfrac{1}{2} \, x^{-1} \, \ln \bigg[ \dfrac{(1 + x)}{(1 - x)} \bigg] \\[0.5em]
+&F \left(m+1, -m, 1; \dfrac{(1 - x)}{2}\right) = P_{m} (x) \\[0.5em]
+&F \left( m, -m, \dfrac{1}{2}; \dfrac{(1- x)}{2} \right) = T_{m} (x)
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Casos especiales}
+\begin{align*}
+F \left( \dfrac{1}{2}, 1, \dfrac{3}{2}; -x^{2} \right) = x^{-1} \, \tan^{-1} \, x
+\end{align*}
+donde $m$ es un entero, $P_{m}(x)$ es el polinomio de Legendre de orden $m$ y $T_{m}(x)$ es el polinomio de Chebyshev de primera clase de primer orden.
+\end{frame}
+
+\subsection{Representación integral}
+
+\begin{frame}
+\frametitle{Integrales, funciones Gamma y Beta}
+Una de las representaciones más útiles para las funciones hipergeométricas es en términos de una integral, que puede derivarse utilizando las propiedades de las funciones Gamma y Beta discutidas en el Tema 1.
+\end{frame}
+\begin{frame}
+\frametitle{Representación integral}
+La representación integral nos dice que:
+\pause
+\begin{align}
+\begin{aligned}
+F (a, b, c; x) &= \dfrac{\Gamma (c)}{\Gamma (b) \, \Gamma (c -b)} \times \\[1em]
+&\times \scaleint{6ex}_{\bs 0}^{1} t^{b-1} \, (1 - c)^{c-b-1} \, (1 - t \, x)^{-a} \dd{t}
+\end{aligned}
+\label{eq:ecuacion_18_144}
+\end{align}
+y se necesita que $c > b > 0$ para que la integral converja.
+\end{frame}
+\begin{frame}
+\frametitle{Uso de la representación integral}
+La representación integral puede usarse para probar una amplia variedad de propiedades de las funciones hipergeométricas.
+\end{frame}
+\begin{frame}
+\frametitle{Uso de la representación integral}
+Como ejemplo sencillo, al dejar que $x = 1$ en la ec. (\ref{eq:ecuacion_18_144}), y al usar las propiedades de la función Beta, se encuentra rápidamente que, siempre que $c$ no sea un número entero negativo o cero y $c > a + b$:
+\pause
+\begin{align*}
+F (a, b, c; 1) = \dfrac{\Gamma (c) \, \Gamma (c - a - b)}{\Gamma (c - a) \, \Gamma(c - b)}
+\end{align*}
+\end{frame}
+
+\subsection{Relaciones}
+
+\begin{frame}
+\frametitle{Ejemplos útiles}
+Existe una gran cantidad de relaciones entre funciones hipergeométricas con diferentes argumentos.
+\\
+\bigskip
+\pause
+Estos se derivan más fácilmente haciendo uso de la representación integral -ec. (\ref{eq:ecuacion_18_144})- o la forma de serie -ec. (\ref{eq:ecuacion_18_141}).
+\end{frame}
+\begin{frame}
+\frametitle{Ejemplos útiles}
+No es factible enumerar todas las relaciones aquí, por lo que simplemente anotamos dos ejemplos útiles:
+\pause
+\begin{align}
+&F (a, b, c; x) = (1 - x)^{c-a-b} \, F(c - a, c - b, c; x) \label{eq:ecuacion_18_145} \\[0.5em]
+&\pderivada{F} (a, b, c; x) = \dfrac{a \, b}{c} \, F(a + 1, b + 1, c + 1; x) \label{eq:ecuacion_18_146}
+\end{align}
+donde el primado en la segunda expresión representa la primera derivada con respecto a $x$: $\dv*{x}$.
+\end{frame}
+\begin{frame}
+\frametitle{Ejemplos útiles}
+El primer resultado se sigue directamente de la representación integral usando la sustitución $t = (1 - u) / (1 - u \, x)$, mientras que el segundo resultado puede demostrarse más fácilmente a partir de la expansión de la serie.
+\end{frame}
+\begin{frame}
+\frametitle{Ejemplos útiles}
+Además de los resultados anteriores, también se pueden derivar relaciones entre $F (a, b, c; x)$ y dos de las seis \enquote{funciones contiguas} 
+\begin{align*}
+F (a \pm 1, b, c; x) \\
+F (a, b \pm 1, c; x) \\
+F (a, b, c \pm 1; x)
+\end{align*}
+Estas \enquote{relaciones contiguas} sirven como relaciones de recurrencia para las funciones hipergeométricas.
+\end{frame}
+\begin{frame}
+\frametitle{Ejemplos útiles}
+Un ejemplo de tal relación es:
+\pause
+\begin{align*}
+&(c - a) \, F (a - 1, b, c; x) + \\[0.5em]
+&+ (2 \, a - c - a \, x +  b \, x) \, F (a, b, c; x) + \\[0.5em]
+&+ a (x - 1) \, F (a + 1, b, c; x) = 0
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Ejemplos útiles}
+La aplicación repetida de tales relaciones permite expresar $F (a + l, b + m, c + n; x)$, donde $l, m, n$ son números enteros (con $c + n$ no es igual a un entero negativo o cero), como una combinación lineal de $F(a, b, c; x)$ y una de sus funciones contiguas.
+\end{frame}
+
+\section{De Legendre a hipergeométrica}
+\frame[allowframebreaks]{\frametitle{Temas a revisar} \tableofcontents[currentsection, hideothersubsections]}
+\subsection{ED de Legendre}
+% %------------------------------------------------
+\begin{frame}
+\frametitle{Ecuación diferencial de Legendre}
+% %------------------------------------------------
+La ecuación diferencial de Legendre está dada por:
+\pause
+\begin{align*}
+\left( 1 - x^{2} \right) \dv[2]{y}{x} - 2 x \, \dv{y}{x} + \ell (\ell + 1) y = 0
+\end{align*}
+donde $\ell$ representa el grado de la ecuación.
+\end{frame}
+\begin{frame}
+\frametitle{Ejemplo a desarrollar}
+\begin{block}{Objetivo}
+Transformar esta ecuación diferencial a la forma canónica de Gauss:
+\pause
+\begin{align*}
+    z (1 - z) \dv{y}{z} + [c - ( a + b + 1) z ] \, \dv{y}{z} - a b \,y = 0
+    \end{align*}
+\end{block}
+La transformación permitirá identificar los parámetros $a$, $b$ y $c$ de la función hipergeométrica.
+\end{frame}
+\begin{frame}
+\frametitle{Cambio de variable independiente}
+Consideremos el cambio de variable:
+\pause
+\begin{align*}
+  z = \dfrac{1 - x}{2}
+\end{align*}
+\pause
+De donde:
+\begin{align*}
+  x = 1 - 2 z
+\end{align*}
+\pause
+y, por consiguiente,
+\pause
+\begin{align*}
+  1 - x^{2} = 1 - (1 - 2 z )^{2}
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Cambio de variable independiente}
+Desarrollando:
+\pause
+\begin{align*}
+  1 - x^{2} = 1 - (1 - 4 z + 4 z^{2})
+\end{align*}
+\pause
+así
+\pause
+\begin{align*}
+  1 - x^{2} = 4 z (1 - z)
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Cambio de variable independiente}
+Además, mediante la regla de la cadena:
+\pause
+\begin{align*}
+  \dv{z}{x} = - \dfrac{1}{2}
+\end{align*}
+\pause
+Por tanto, el cambio de variable transforma el factor $(1 - x^{2})$ en $4 z (1 - z)$, que contiene la estructura característica de la ecuación hipergeométrica.
+\end{frame}
+\begin{frame}
+\frametitle{Transformación de las derivadas}
+Sea $y (x) = Y (z)$. \pause Aplicando la regla de la cadena:
+\pause
+\begin{align*}
+  \dv{y}{x} = \dv{Y}{z} \, \dv{z}{x}
+\end{align*}
+\pause
+Obtenemos:
+\pause
+\begin{align*}
+  \dv{y}{x} = - \dfrac{1}{2} \dv{Y}{z}
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Transformación de las derivadas}
+Para la segunda derivada:
+\pause
+\begin{eqnarray*}
+  \dv[2]{y}{x} =  \dv{x} \left( - \dfrac{1}{2} \dv{Y}{z} \right) = \pause - \dfrac{1}{2} \dv{z} \left( \dv{Y}{z} \right) \dv{z}{x}
+\end{eqnarray*}
+\pause
+Por tanto:
+\pause
+\begin{align*}
+  \dv[2]{y}{x} = \dfrac{1}{4} \dv[2]{Y}{z}
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Transformación de las derivadas}
+En resumen:
+\pause
+\begin{eqnarray*}
+\begin{aligned}
+  \pderivada{y} &= - \dfrac{1}{2} \pderivada{Y} \\[0.5em] \pause
+  \sderivada{y} &= \dfrac{1}{4} \sderivada{Y}
+\end{aligned}
+\end{eqnarray*}
+\pause
+Las primas de la derecha representan derivadas respecto a la nueva variable $z$.
+\end{frame}
+\begin{frame}
+\frametitle{Sustitución en la ecuación de Legendre}
+Partimos de:
+\pause
+\begin{align*}
+  \left( 1 - x^{2} \right) \sderivada{y} - 2 x \pderivada{y} + \ell (\ell + 1 ) y = 0
+\end{align*}
+\pause
+Sustituyendo las expresiones obtenidas:
+\pause
+\begin{align*}
+  4 z (1 - z) \left( \dfrac{1}{4} \sderivada{Y} \right) &- 2 (1 - 2 z) \left(-\dfrac{1}{2} \pderivada{Y} \right) + \\[0.5em]
+  &+ \ell(\ell + 1) Y=0
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Sustitución en la ecuación de Legendre}
+Simplificando:
+\pause
+\begin{align*}
+  z (1 - z) \sderivada{Y} + (1 - 2 z) \pderivada{Y} + \ell ( \ell + 1) Y = 0
+\end{align*}
+\pause
+Reordenando:
+\pause
+\begin{align*}
+  z (1 - z ) \sderivada{Y} + (1 - 2 z) \pderivada{Y} + \ell (\ell + 1) Y = 0
+\end{align*}
+\pause
+Hemos obtenido una ecuación diferencial expresada en términos de la nueva variable independiente $z$.
+\end{frame}
+\begin{frame}
+\frametitle{Identificación con la ecuación hipergeométrica}
+Recordemos la ecuación hipergeométrica de Gauss:
+\pause
+\begin{align*}
+  z (1 - z) \sderivada{Y} + [c - (a + b + 1) z] \pderivada{Y} - a b Y = 0
+\end{align*}
+\pause
+Comparando término a término con:
+\pause
+\begin{align*}
+  z (1 - z) \sderivada{Y} + (1 - 2 z) \pderivada{Y} + \ell (\ell + 1) Y = 0
+\end{align*}
+\pause
+obtenemos las siguientes relaciones:
+\begin{align*}
+  c & = 1, \\
+ a + b + 1 &= 2,\\
+ -a b &= \ell( \ell + 1)
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Identificación con la ecuación hipergeométrica}
+De la segunda relación:
+\pause
+\begin{align*}
+  a + b =1
+\end{align*}
+\pause
+y de la tercera:
+\pause
+\begin{align*}
+  a b = -\ell(\ell+1)
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Identificación con la ecuación hipergeométrica}
+Una elección que satisface ambas condiciones es:
+\pause
+\begin{align*}
+  a = -\ell, \qquad b = \ell+1, \qquad c = 1
+\end{align*}
+\pause
+Por tanto, la ecuación de Legendre es un caso particular de la ecuación hipergeométrica de Gauss.
+\end{frame}
+\begin{frame}
+\frametitle{Solución mediante la función hipergeométrica}
+La solución de la ecuación hipergeométrica de Gauss se expresa mediante:
+\pause
+\begin{align*}
+  Y (z) = {}_{2} F_{1} (a, b; c; z)
+\end{align*}
+\pause
+Sustituyendo los parámetros identificados:
+\pause
+\begin{align*}
+  Y (z) ={}_{2} F_{1} (-\ell, \ell+1; 1; z)
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Solución mediante la función hipergeométrica}
+Regresando a la variable original:
+\pause
+\begin{align*}
+  z = \dfrac{1 - x}{2}
+\end{align*}
+\pause
+obtenemos:
+\pause
+\begin{align*}
+  P_{\ell} (x) = {}_{2} F_{1} \left( -\ell, \ell+1; 1; \dfrac{1-x}{2} \right)
+\end{align*}
+Esta expresión corresponde al polinomio de Legendre de grado $\ell$, normalizado mediante $P_{\ell} (1) = 1$, cuando $\ell$ es un entero no negativo.
+\end{frame}
+\begin{frame}
+\frametitle{Solución mediante la función hipergeométrica}
+\begin{block}{Observación}
+Cuando $\ell$ es entero no negativo, uno de los parámetros de la función hipergeométrica es un entero no positivo.
+
+Por ello, la serie termina y se obtiene un polinomio.
+\end{block}
+\end{frame}
+\begin{frame}
+\frametitle{¿Por qué se obtiene un polinomio?}
+Recordemos la representación en serie:
+\pause
+\begin{align*}
+  {}_{2} F_ {1} (a, b; c; z) = \nsum_{n=0}^{\infty} \dfrac{(a)_{n} (b)_{n}}{(c)_{n}} \dfrac{z^{n}}{n!}
+\end{align*}
+\pause
+Para la ecuación de Legendre:
+\pause
+\begin{align*}
+  a = -\ell, \qquad b = \ell + 1, \qquad c = 1
+\end{align*}
+\pause
+Si $\ell$ es un entero no negativo:
+\pause
+\begin{align*}
+  (-\ell)_{n} = 0, \qquad n > \ell
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{¿Por qué se obtiene un polinomio?}
+Por consiguiente, la serie termina en el término $n=\ell$:
+\pause
+\begin{align*}
+  P_{\ell} (x) = \nsum_{n=0}^{\ell} \dfrac{(-\ell)_{n} (\ell + 1)_{n}}{(n!)^{2}} \left( \dfrac{1 - x}{2} \right)^{n}
+\end{align*}
+Así, la condición de que el grado sea entero no negativo produce una solución polinomial.
+\end{frame}
+\begin{frame}
+\frametitle{Interpretación}
+\begin{block}{Interpretación física y matemática}
+La condición de terminación de la serie es fundamental en numerosos problemas físicos, pues permite obtener soluciones regulares y polinomiales bajo determinadas condiciones de frontera.
+\end{block}
+\end{frame}
+\begin{frame}
+\frametitle{Conclusiones: Legendre como caso particular}
+La transformación realizada permite establecer:
+\pause
+\begin{align*}
+  \boxed{
+  \resizebox{0.9\textwidth}{!}{$\text{Ecuación de Legendre} \longrightarrow \text{Ecuación hipergeométrica}$}
+  }
+\end{align*}
+Mediante el cambio:
+\begin{align*}
+  z=\frac{1-x}{2}
+\end{align*}
+la ecuación de Legendre se convierte en la ecuación hipergeométrica con parámetros:
+\pause
+\begin{align*}
+  (a, b, c) = (-\ell, \ell + 1, 1)
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Conclusiones: Legendre como caso particular}
+Y su solución regular en $x = 1$ queda expresada como:
+\pause
+\begin{align*}
+  P_{\ell} (x)= {}_{2} F_{1} \left( -\ell, \ell+1; 1; \dfrac{1-x}{2} \right)
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Conclusiones: Legendre como caso particular}
+\begin{alertblock}{Idea fundamental}
+La función hipergeométrica constituye una estructura matemática general de la cual pueden obtenerse diversas familias de funciones especiales como casos particulares.
+\\
+\bigskip
+La ecuación de Legendre es uno de estos ejemplos.
+\end{alertblock}
+\end{frame}
+
+\section{Hipergeométrica confluente}
+\frame[allowframebreaks]{\frametitle{Temas a revisar} \tableofcontents[currentsection, hideothersubsections]}
+\subsection{Ecuación diferencial}
+
+\begin{frame}
+\frametitle{Ecuación diferencial}
+La ecuación diferencial hipergeométrica confluente es de la forma:
+\pause
+\begin{align}
+  x \, \sderivada{y} + (c - x) \, \pderivada{y} - a \, y = 0
+  \label{eq:ecuacion_18_147}
+\end{align}
+que tiene una singularidad regular en $x = 0$ y una singularidad esencial en $x = \infty$. \pause Esta ecuación se puede obtener fusionando dos de las singularidades de la ecuación hipergeométrica ordinaria (\ref{eq:ecuacion_18_136}). Los parámetros $a$ y $c$ son números reales.
+\end{frame}
+\begin{frame}
+\frametitle{Singularidades en la ED}
+En la revisión de las funciones de Bessel, Laguerre y las funciones de Laguerre asociadas, se observó que la correspondiente ecuación diferencial de segundo orden en cada caso tenía un único punto singular regular en $x = 0$ y una singularidad esencial en $x = \infty$.
+\\
+\bigskip
+\pause
+Vemos que esto también es cierto para la ecuación hipergeométrica confluente.
+\end{frame}
+\begin{frame}
+\frametitle{Singularidades en la ED}
+De hecho, esta ecuación puede considerarse como la \enquote{forma canónica} de las ecuaciones diferenciales de segundo orden con este patrón de singularidades.
+\end{frame}
+\begin{frame}
+\frametitle{Reexpresando ED}
+En consecuencia, como mencionamos a continuación, las funciones de Bessel, Laguerre y Laguerre asociadas \textocolor{cobalt}{pueden escribirse en términos de las funciones hipergeométricas confluentes}, que son las soluciones de la ec. (\ref{eq:ecuacion_18_147}).
+\end{frame}
+\begin{frame}
+\frametitle{Soluciones a la ED}
+Las soluciones de la ecuación hipergeométrica confluente se obtienen a partir de las de la ecuación hipergeométrica ordinaria volviendo a dejar $x \to x/b$ y realizando el límite cuando $b \to \infty$.
+\end{frame}
+\begin{frame}
+\frametitle{Solución a la ED}
+Así, de las ecs. (\ref{eq:ecuacion_18_141}) y (\ref{eq:ecuacion_18_143}), dos soluciones linealmente independientes de la ec. (\ref{eq:ecuacion_18_147}) son (cuando $c$ no es un número entero):
+\pause
+\begin{align}
+y_{1} (x) &= 1 + \dfrac{a}{c} \, \dfrac{x}{1!} + \dfrac{a (a + 1)}{c (c + 1)} \, \dfrac{z^{2}}{2!} + \ldots \nonumber \\[0.5em] 
+&\equiv M (a, c; x) \label{eq:ecuacion_18_148} \\[0.5em]
+y_{2} (x) &= x^{1-c} \, M(a - c + 1, 2 - c; x) \label{eq:ecuacion_18_149}
+\end{align}
+\end{frame}
+\begin{frame}
+\frametitle{Solución a la ED}
+Donde $M(a, c; x)$ es la llamada \textocolor{burgundy}{función hipergeométrica confluente} (o también llamada \textocolor{ao(english)}{función de Kummer}).
+\\
+\bigskip
+Sin embargo, vale la pena señalar que $y_{1} (x)$ es singular cuando $c = 0, -1, -2, \ldots$ y $y_{2} (x)$ es singular cuando $c = 2, 3, 4, \ldots$
+\end{frame}
+\begin{frame}
+\frametitle{Solución a la ED}
+Por lo tanto, es convencional tomar la segunda solución para la ec. (\ref{eq:ecuacion_18_147}) como una combinación lineal de las ecs. (\ref{eq:ecuacion_18_148}) y (\ref{eq:ecuacion_18_149}), dadas por:
+\pause
+\begin{align*}
+U(a, c; x) &\equiv \dfrac{\pi}{\sin \pi \, c} \, \left[ \dfrac{M(a, c; x)}{\Gamma (a - c + 1) \, \Gamma (c)} + \right. \\[1em]
+&\left. - x^{1-c} \, \dfrac{M(a - c + 1, 2 - c; x)}{\Gamma(a) \, \Gamma (2 - c)} \right]
+\end{align*}
+Esto tiene un límite de buen comportamiento cuando $c$ se acerca a un número entero.
+\end{frame}
+
+\subsection{Propiedades de la hipergeométrica confluente}
+
+\begin{frame}
+\frametitle{Propiedades derivadas}
+Las propiedades de las funciones hipergeométricas confluentes pueden derivarse de las de las funciones hipergeométricas ordinarias haciendo que $x \to x/b$ y tomando el límite $b \to \infty$, de la misma manera que se derivaron tanto la ecuación como su solución.
+\\
+\bigskip
+\pause
+Un procedimiento general de este tipo se denomina \textocolor{darkblue}{proceso de confluencia}.
+\end{frame}
+
+\subsection{Casos especiales}
+
+\begin{frame}
+\frametitle{Base de las propiedades}
+La naturaleza general de la ecuación hipergeométrica confluente permite escribir un gran número de funciones elementales en términos de las funciones hipergeométricas confluentes $M (a, c; x)$.
+\end{frame}
+\begin{frame}
+\frametitle{Base de las propiedades}
+Una vez más, tales expresiones se pueden hacer a partir de la expansión de la serie \ref{eq:ecuacion_18_148} directamente, o mediante la transformación de la ecuación hipergeométrica confluente en una ecuación más familiar para la que ya se conocen las soluciones.
+\end{frame}
+\begin{frame}
+\frametitle{Ejemplos}
+Algunos ejemplos particulares de casos especiales bien conocidos de la función hipergeométrica confluente son los siguientes:
+\pause
+\begin{align*}
+  M (a, a; x) &= e^{x} \\[0.5em]
+  M (1, 2; 2 \, x) &= \dfrac{e^{x} \, \sinh x}{x} \\[0.5em]
+  M (-n, 1; x) &= L_{n} (x) \\[0.5em]
+  M (-n, m + 1; x) &= \dfrac{n! \, m!}{(n + m)!} \, L_{n}^{m} \, (x)
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Ejemplos}
+\begin{align*}
+  M \left( -n, \dfrac{1}{2}; x^{2} \right) &= \dfrac{(-1)^{n \, n!}}{(2 \, n)!} \, H_{2n} \\[1.5em]
+  M \left( -n, \dfrac{3}{2}; x^{2} \right) &= \dfrac{(-1)^{n} \, n!}{2 (2 \, n)!} \, \dfrac{H_{2n+1} (x)}{x}
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Ejemplos}
+\begin{align*}
+  M \left(\nu + \dfrac{1}{2}, 2 \, \nu + 1; 2 \, i \, x \right) &= \nu! \, e^{i x} \left( \dfrac{x}{2} \right)^{-\nu} \, J_{\nu} (x) \\[0.5em]
+  M \left( \dfrac{1}{2}, \dfrac{3}{2}; -x^{2} \right) &= \dfrac{\sqrt{\pi}}{2 \, x} \, \erf{x}
+\end{align*}
+donde $n$ y $m$ son enteros, $L_{n}^{m} \, (x)$ son los polinomios asociados de Legendre, $H_{n}(x)$ son los polinomios de Hermite, $J_{\nu} (x)$ es la función de Bessel y $\erf (x)$ es la función de error.
+\end{frame}
+
+\subsection{Representación integral}
+
+\begin{frame}
+\frametitle{Representación integral}
+Usando la representación integral dada en la ec. (\ref{eq:ecuacion_18_144}) de la función hipergeométrica ordinaria, intercambiando $a$ y $b$, para luego llevar a cabo el proceso de confluencia, obtenemos:
+\pause
+\begin{align}
+  &M(a, c; x) = \nonumber \\[0.5em]
+  &=\dfrac{\Gamma(c)}{\Gamma(a) \, \Gamma(c - a)} \, \scaleint{6ex}_{\bs 0}^{1} e^{t x} \, t^{a - 1} \, (1 - t)^{c-a-1} \dd{t}
+  \label{eq:ecuacion_18_150}
+\end{align}
+la cual converge mientras que $c > a > 0$.
+\end{frame}
+
+\subsection{Relaciones entre las funciones}
+
+\begin{frame}
+\frametitle{Relación entre funciones hipergeométricas}
+Existe una gran cantidad de relaciones entre funciones hipergeométricas confluentes con diferentes argumentos.
+\\
+\bigskip
+\pause
+Estos se derivan directamente usando la representación integral (\ref{eq:ecuacion_18_150}) o la forma de serie como en la ec. (\ref{eq:ecuacion_18_148}).
+\end{frame}
+\begin{frame}
+\frametitle{Relación entre funciones hipergeométricas}
+Aquí, simplemente anotamos dos ejemplos útiles:
+\pause
+\begin{align}
+  M (a, c; x) &= e^{x} \, M(c - a, c; x) \label{eq:ecuacion_18_151} \\[1em]
+  \pderivada{M} \, (a, c; x) &= \dfrac{a}{c} \, M(a + 1, c + 1; x) \label{eq:ecuacion_18_152}
+\end{align}
+donde el primado en la segunda relación representa la derivada de primer orden con respecto a $x$: $\dv*{x}$. \pause El primer resultado se sigue directamente de la representación integral, y el segundo resultado se puede demostrar a partir de la expansión de la serie.
+\end{frame}
+\begin{frame}
+\frametitle{Relación entre funciones hipergeométricas}
+De manera análoga a la utilizada para las funciones hipergeométricas ordinarias, también se pueden derivar relaciones entre $M (a, c; x)$ y dos cualesquiera de las cuatro \enquote{funciones contiguas}: $M (a \pm 1, c; x)$ y $M (a, c \pm 1; x)$. 
+\end{frame}
+\begin{frame}
+\frametitle{Relación de recurrencia}
+Estas sirven como relaciones de recurrencia para las funciones hipergeométricas confluentes.
+\\
+\bigskip
+\pause
+Un ejemplo de tal relación es:
+\pause
+\begin{align}
+(c - a) \, M(a &- 1, c; x) + (2 \, a - c + x) \, M(a, c; x) + \nonumber \\[0.5em]
+&- a \, M(a + 1, c; x) = 0
+\end{align}
+\end{frame}
+
+%Referencia. Seaborn. Hypergeometric functions and their applications. 2.5 The simple pendulum
+\section{Ejemplo de aplicación}
+\frame[allowframebreaks]{\frametitle{Temas a revisar} \tableofcontents[currentsection, hideothersubsections]}
+\subsection{Ejemplo. El péndulo simple}
+
+\begin{frame}
+\frametitle{Enunciado del ejercicio}
+Un péndulo simple consiste de un cuerpo de masa $m$ atado a una cuerda sin masa de longitud $L$. El otro extremo de la cuerda está fijo en un punto de tal manera que el sistema puede moverse bajo la acción de la gravedad como se muestra en la siguiente figura:
+\end{frame}
+\begin{frame}
+\frametitle{Enunciado del ejercicio}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\linewidth]{Imagenes/pendulo_01.eps}
+  \caption{Péndulo simple.}
+\end{figure}
+\end{frame}
+\begin{frame}
+\frametitle{Analizado el problema}
+Las fuerzas que actúan sobre la masa $m$, son la tensión $T$ de la cuerda y el peso $mg$; usando la segunda ley de Newton, tenemos que:
+\pause
+\begin{align}
+  \text{Centrípeta} \hspace{0.5cm} T - m \, g \, \cos \theta &= \dfrac{m \, v^{2}}{L}  \label{eq:ecuacion_pendulo_01} \\
+  \text{Tangencial} \hspace{0.5cm} -m \, g \, \sin \theta &= m \dv[2]{t} (L \, \theta) \label{eq:ecuacion_pendulo_02}
+\end{align}
+\end{frame}
+\begin{frame}
+\frametitle{Analizado el problema}
+Considerando la ecuación tangencial (\ref{eq:ecuacion_pendulo_02}) y luego de acomodar términos, tenemos que:
+\pause
+\begin{align}
+  \dv[2]{\theta}{t} + \dfrac{g}{L} \, \sin \theta = 0
+  \label{eq:ecuacion_pendulo_03}
+\end{align}
+La aproximación usual para oscilaciones de pequeña amplitud es tomar el término principal en la expansión de la serie del seno.
+\end{frame}
+\begin{frame}
+\frametitle{Usando la aproximación}
+En cuyo caso el movimiento descrito es el de un oscilador armónico simple y el período es:
+\pause
+\begin{align*}
+T = 2 \, \pi \,\sqrt{\dfrac{L}{g}}
+\end{align*}
+\pause
+Para obtener una solución exacta de la ec. (\ref{eq:ecuacion_pendulo_03}), se multiplica por $\displaystyle{\dv{\theta}{t}}$, para obtener:
+\pause
+\begin{align}
+  \dv{t} \left[ \dfrac{1}{2} \, \left( \dv{\theta}{t} \right)^{2} - \dfrac{g}{L} \, \cos \theta \right] = 0
+  \label{eq:ecuacion_pendulo_04}
+\end{align}
+\end{frame}
+\begin{frame}
+\frametitle{En términos de la energía}
+La ecuación anterior nos dice que la cantidad entre los corchetes es una constante: \pause de hecho, si multiplicamos por $m \, L^{2}$, vemos que el primer término es la energía cinética y el segundo es la energía potencial gravitatoria.
+\\
+\bigskip
+\pause
+La ecuación comprueba entonces el teorema de conservación de energía.
+\end{frame}
+\begin{frame}
+\frametitle{Siguiendo el análisis}
+Para obtener el valor de la constante, suponemos que liberamos el péndulo del reposo, por lo que el péndulo se desplaza del ángulo $\theta$ a $\theta_{0}$, esto nos conduce a:
+\pause
+\begin{align*}
+  \dv{\theta}{t} = \sqrt{\dfrac{2 \, g}{L} \, (\cos \theta - \cos \theta_{0})}
+\end{align*}
+\pause
+Podemos utilizar la siguiente identidad trigonométrica $\cos 2 \, x = 1 - 2 \, \sin^{2} x$.
+\end{frame}
+\begin{frame}
+\frametitle{Siguiendo el análisis}
+Para entonces ordenar los términos de la ecuación, con lo cual:
+\pause
+\begin{align*}
+2 \, \sqrt{\dfrac{g}{L}} \scaleint{6ex} \, \dd{t} = \scaleint{6ex} \dfrac{\dd{\theta}}{\big[ k^{2} - \sin^{2} (\theta/2) \big]^{1/2}}
+\end{align*}
+En la integral, $k = \sin (\theta_{0}/2)$.
+\end{frame}
+\begin{frame}
+\frametitle{Siguiendo el análisis}
+Como el ángulo $\theta \leq \theta_{0}$, podemos hacer el cambio de variable $\sin \phi = k^{-1} \, \sin (\theta/2)$, para entonces obtener:
+\pause
+\begin{align*}
+\sqrt{\dfrac{g}{L}} \scaleint{6ex} \, \dd{t} = \scaleint{6ex} \dfrac{\dd{\phi}}{\sqrt{1 - k^{2} - \sin^{2} \phi}}
+\end{align*}
+La integral de la derecha es una \textocolor{blue-violet}{integral elíptica de primera clase}.
+\end{frame}
+\begin{frame}
+\frametitle{La integral elíptica}
+Descrita por:
+\pause
+\begin{align*}
+F (k , \phi) = \scaleint{6ex}_{\bs 0}^{\phi} \dfrac{\dd{\phi^{\prime}}}{\sqrt{1 - k^{2} \, \sin^{2} \phi^{\prime} }}
+\end{align*}
+\pause
+El tiempo necesario para que el ángulo cambie de $0$ a $\theta_{0}$ es un cuarto del período $T$. \pause En este tiempo, el ángulo $\phi$ cambia de $0$ a $\pi/2$.
+\end{frame}
+\begin{frame}
+\frametitle{Escribiendo la integral}
+Con esos límites, se tiene que la integral es:
+\pause
+\begin{equation}
+  F (k) = \scaleint{6ex}_{\bs 0}^{\pi/2} \dfrac{\dd \phi}{\sqrt{1 - k^{2} \, \sin^{2} \phi} }
+  \label{eq:ecuacion_pendulo_05}
+\end{equation}
+y se le conoce como la \textocolor{red}{integral elíptica completa} de primera clase.
+\end{frame}
+\begin{frame}
+\frametitle{Usando una serie}
+Utilizando el resultado que expresa una serie:
+\pause
+\begin{align}
+  (1 - z)^{s} = \nsum_{k=0}^{\infty} \dfrac{(-s)_{k}}{k!} \, z^{k}
+  \label{eq:ecuacion_pendulo_06}
+\end{align}
+\pause
+Para evaluar la integral $F(k)$, usamos el resultado de la ec. (\ref{eq:ecuacion_pendulo_06}) para expandir el integrando:
+\pause
+\begin{align*}
+[ 1 - k^{2} \, \sin^{2} \phi ]^{-1/2} = \nsum_{n=0}^{\infty} \dfrac{(\frac{1}{2})_{n}}{n!} \, k^{2 n} \, \sin^{2 n} \phi
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Evaluando la integral}
+Al sustituir esta expansión en la ec. (\ref{eq:ecuacion_pendulo_05}) es posible evaluar una integral del tipo:
+\pause
+\begin{align*}
+  \scaleint{6ex} \sin^{p} \, x \, \dd{x} = \scaleint{6ex} \sin^{2 n} \, \phi \, \dd{\phi}
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Evaluando la integral}
+Integrando por partes:
+\pause
+\begin{eqnarray*}
+\begin{aligned}
+\scaleint{6ex} \sin^{p} \, x \, \dd{x} &= - \sin^{p-1} \, x \, \cos x + (p {-} 1) \\[1em]
+&\scaleint{6ex} \sin^{p-1} \, x \, \cos^{2} \, x \, \dd{x} \\[0.5em] \pause
+&= -\sin^{p-1} x \, \cos x + (p -{} 1) \\[1em]
+&\scaleint{6ex} \sin^{p-2} x \, \dd{x} - (p {-} 1) \, \scaleint{6ex} \sin^{p} x \dd{x} 
+\end{aligned}
+\end{eqnarray*}
+\end{frame}
+\begin{frame}
+\frametitle{Evaluando la integral}
+Resolviendo para $\displaystyle{\scaleint{6ex} \sin^{p} x \, \dd{x}}$, llegamos a la fórmula:
+\pause
+\begin{align*}
+  &\scaleint{6ex} \sin^{p} x \, \dd{x} = - \dfrac{\sin^{p-1} \, x \, \cos x}{p} + \\[1em]
+  &+ \dfrac{p - 1}{p} \scaleint{6ex} \sin^{p-2} x \, \dd{x}
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Evaluando la integral}
+Ocupando la fórmula nuevamente en la integral de la derecha, se tiene que:
+\begin{align*}
+&\scaleint{6ex} \sin^{p} x \, \dd{x} = - \dfrac{\sin^{p-1} \, x \, \cos x}{p} + \\[1em]
+&+ \dfrac{p - 1}{p} \, \dfrac{\sin^{p-3} \, x \, \cos x}{(p - 2)} + \\[1em]
+&+ \dfrac{(p - 1)(p - 3)}{p \, (p - 2)} \scaleint{6ex} \sin^{p-4} \, x \, \dd{x}
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Iterando el resultado}
+Repitiendo el uso de la fórmula siempre se tendrá como resultado una suma de términos, cada uno de los cuales involucra un producto del $\cos x$ con alguna de potencia del $\sin x$, más una integral con una potencia de $\sin x$.
+\end{frame}
+\begin{frame}
+\frametitle{Ajustando el intervalo de integración}
+Si tomamos el rango de integración de $0$ a $\pi / 2$, entonces el $\cos x$ se anula en un límite y $\sin x$ se anula en el otro.
+\\
+\bigskip
+\pause
+Sólo el término con la integral permanece.
+\end{frame}
+\begin{frame}
+\frametitle{Resultado de la integral}
+El resultado es entonces:
+\pause
+{\fontsize{10}{10}\selectfont
+\begin{eqnarray*}
+\begin{aligned}
+&\scaleint{6ex}_{\bs 0}^{\pi/2} \sin^{p} \, x \, \dd{x} = \\[0.5em] \pause
+&= \begin{dcases}
+\dfrac{(p-1)(p-3) \ldots (p - (p-1))}{p(p-2) \ldots (p -(p-2))} \scaleint{6ex}_{\bs 0}^{\pi/2} \, \dd{x},  & p = 0, 2, 4, \ldots \\[1em]
+\dfrac{(p-1)(p-3) \ldots (p - (p-2))}{p(p-2) \ldots (p -(p-3))} \scaleint{6ex}_{\bs 0}^{\pi/2} \sin x \, \dd{x}, & p = 1, 3, 5, \ldots
+\end{dcases}
+\end{aligned}
+\end{eqnarray*}
+}
+Las integrales de la derecha se pueden evaluar directamente para obtener $\pi/2$ y $1$, respectivamente.
+\end{frame}
+\begin{frame}
+\frametitle{Abreviando la notación}
+La notación más compacta de Pochhammer para los productos queda expresada como:
+\pause
+\begin{align*}
+\scaleint{6ex}_{\bs 0}^{\pi/2} \sin^{p} x \, \dd{x} = \begin{cases}
+\dfrac{\pi}{2} \, \dfrac{\left( 1/2 \right)_{p/2}}{(p/2)!}, & p = 0, 2, 4, \ldots \\[1em]
+\dfrac{((p-1)/2)!}{(3/2)_{(p-1)/2}}. & p = 1, 3, 5, \ldots
+\end{cases}
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Abreviando la notación}
+Si el resultado para valores pares de $p$ se incluyen en la expansión del integrando en la ecuación (\ref{eq:ecuacion_pendulo_05}), la integral elíptica completa es:
+\pause
+\begin{eqnarray*}
+\begin{aligned}
+  F (k) &= \dfrac{\pi}{2} \nsum_{n=0}^{\infty} \dfrac{\left(\frac{1}{2} \right)_{n} \, \left(\frac{1}{2} \right)_{n}}{n! \, (1)_{n}} \, k^{2n} \\[0.5em] \pause
+  &= \dfrac{\pi}{2} \, {}_{2} F_{1} \left( \dfrac{1}{2}, \dfrac{1}{2}, 1; k^{2} \right)
+\end{aligned}
+\end{eqnarray*}
+\end{frame}
+\begin{frame}
+\frametitle{Observación}
+\textbf{Nota:} observamos que también es común denotar la función hipergeométrica por ${}_{2} F_{1} (a, b, c; x)$. 
+\\
+\bigskip
+\pause
+Esta notación de aspecto ligeramente extraño significa que, en el coeficiente de cada potencia de $x$, hay dos parámetros ($a$ y $b$) en el numerador y un parámetro ($c$) en el denominador.
+\end{frame}
+\begin{frame}
+\frametitle{Solución al problema}
+Así, el período de oscilación de un péndulo simple está dado por:
+\pause
+\begin{align*}
+T = 2 \, \pi \, \sqrt{\dfrac{L}{g}} \, {}_{2} F_{1} \left( \dfrac{1}{2}, \dfrac{1}{2}, 1; \sin^{2} \left( \dfrac{\theta_{0}}{2} \right) \right)
+\end{align*}
+\pause
+Claramente, el período depende de la amplitud de la oscilación. \pause Sin embargo, si la amplitud es pequeña, podemos usar sólo el término principal en las series hipergeométricas.
+\end{frame}
+\begin{frame}
+\frametitle{Usando de nuevo la aproximación}
+Entonces, el período se reduce a la aproximación habitual de ángulo pequeño:
+\pause
+\begin{align*}
+T = 2 \, \pi (L / g)^{1/2} \hspace{2cm} \theta_{0} \ll 1
+\end{align*}
+\pause
+La integral elíptica de segunda clase está definida por:
+\pause
+\begin{align*}
+E (k, \phi) = \scaleint{6ex}_{\bs 0}^{\phi} \sqrt{1 - k^{2} \, \sin^{2} \phi^{\prime}} \, \dd{\phi^{\prime}}
+\end{align*}
+\end{frame}
+\begin{frame}
+\frametitle{Relación con la hipergeométrica}
+La integral elíptica completa de segunda clase se relaciona con la función hipergeométrica por:
+\pause
+\fontsize{12}{12}\selectfont
+\begin{align*}
+  E (k) = \scaleint{6ex}_{\bs 0}^{\pi/2} \sqrt{1 - k^{2} \, \sin^{2} \phi} \, \dd{\phi} =  \dfrac{\pi}{2} \, F \left( -\dfrac{1}{2}, \dfrac{1}{2}, 1; k^{2} \right)
+\end{align*}
+\end{frame}
+
+\section{Ejercicios a cuenta}
+\frame[allowframebreaks]{\frametitle{Temas a revisar} \tableofcontents[currentsection, hideothersubsections]}
+\subsection{Enunciados}
+
+\begin{frame}
+\frametitle{Ejercicios}
+%ref. Arfken (2006) 13.3.4
+\noindent
+Demuestra que los siguiente polinomios transformados a funciones hipergeométricas con argumento $x^{2}$, son:
+\setbeamercolor{item projected}{bg=aqua,fg=black}
+\setbeamertemplate{enumerate items}{%
+\usebeamercolor[bg]{item projected}%
+\raisebox{1.5pt}{\colorbox{bg}{\color{fg}\footnotesize\insertenumlabel}}%
+}
+\begin{enumerate}
+%Ref. Arfken (2006) 13.4.3(a)
+\item $T_{2n} (x) = (-1)^{n} \, \, {}_{2}F_{1} \bigg(-n, n; \dfrac{1}{2}; x^{2} \bigg)$
+%ref. Arfken (2006) 13.4.3(d)
+\item $x^{-1} \, U_{2n+1} (x) = (-1)^{n} \, (2 \, n + 2) \, \, {}_{2}F_{1} \bigg(-n, n + 2; \dfrac{3}{2}; x^{2} \bigg)$
+\end{enumerate}
+\end{frame}
+
+\end{document}
+
