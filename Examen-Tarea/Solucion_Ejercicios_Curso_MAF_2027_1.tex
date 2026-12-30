@@ -1,0 +1,436 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla, es-lcroman]{babel}
+% \usepackage{fontspec}
+% \usepackage[spanish, bidi=basic, provide=*]{babel}
+% \babelprovide[import, onchar=ids fonts]{spanish}
+% \babelprovide[import, onchar=ids fonts]{english}
+% \babelfont{rm}{Noto Sans}
+\usepackage{amsmath, amssymb}
+\usepackage{nccmath}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{enumitem}
+\usepackage{calc}
+\usepackage{graphicx}
+\setlist[itemize]{label=-}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\definecolor{primary}{RGB}{26, 54, 93}
+\definecolor{accent}{RGB}{44, 122, 123}
+\usepackage{hyperref}
+\usepackage{physics}
+\usepackage{scalerel}
+
+\newlength{\depthofsumsign}
+\setlength{\depthofsumsign}{\depthof{$\sum$}}
+\newcommand{\nsum}[1][1.4]{% only for \displaystyle
+    \mathop{%
+        \raisebox
+            {-#1\depthofsumsign+1\depthofsumsign}
+            {\scalebox
+                {#1}
+                {$\displaystyle\sum$}%
+            }
+    }
+}
+
+\def\scaleint#1{\vcenter{\hbox{\scaleto[3ex]{\displaystyle\int}{#1}}}}
+\def\scaleoint#1{\vcenter{\hbox{\scaleto[3ex]{\displaystyle\oint}{#1}}}}
+\def\scaleiint#1{\vcenter{\hbox{\scaleto[3ex]{\displaystyle\iint}{#1}}}}
+\def\scaleiiint#1{\vcenter{\hbox{\scaleto[3ex]{\displaystyle\iiint}{#1}}}}
+\def\bs{\mkern-12mu}
+
+\newcommand{\pderivada}[1]{\ensuremath{{#1}^{\prime}}}
+\newcommand{\sderivada}[1]{\ensuremath{{#1}^{\prime \prime}}}
+\newcommand{\tderivada}[1]{\ensuremath{{#1}^{\prime \prime \prime}}}
+\newcommand{\nderivada}[2]{\ensuremath{{#1}^{(#2)}}}
+
+\title{\textbf{\textcolor{primary}{Solución a los Ejercicios}}\\[0.3em]
+\large Matemáticas Avanzadas de la Física}
+\author{M. en C. Gustavo Contreras Mayén}
+\date{Curso MAF 2027-1}
+
+\begin{document}
+
+\maketitle
+
+% \noindent\textbf{Nota para la clase:} En este documento se presenta el desarrollo paso a paso de cada ejercicio, justificando las identidades, propiedades de ortogonalidad, funciones generadoras y teoremas de transformadas utilizados.
+
+\section*{1. Funciones especiales}
+
+\subsection*{1.1. Funciones de Legendre}
+
+\subsubsection*{Ejercicio 1.1.1: Potencial electrostático de una carga puntual en $z = a$.}
+\textbf{Enunciado:} Demuestra que el potencial electrostático producido por una carga $q$ en $z = a$ para $r < a$ es:
+\begin{align*}
+    \varphi (r) = \dfrac{q}{4 \pi \epsilon_{0} a} \nsum_{n=0}^{\infty} \left( \dfrac{r}{a} \right)^{n} P_{n} (\cos \theta)
+\end{align*}
+
+
+\textbf{Solución:}
+\begin{enumerate}
+    \item \textbf{Expresión del potencial:} El potencial electrostático en un punto $\mathbf{r}$ debido a una carga puntual $q$ ubicada en $\mathbf{r^{\prime}} = a \hat{\mathbf{k}}$ es:
+    \begin{align*}
+        \varphi(\mathbf{r}) = \dfrac{q}{4 \pi \epsilon_{0} \abs{\mathbf{r} - \mathbf{r}^{\prime}}}
+    \end{align*}
+    \item \textbf{Ley de cosenos:} Si $\theta$ es el ángulo entre $\mathbf{r}$ y el eje $z$ (es decir, $\mathbf{r} \cdot \mathbf{r}' = r a \cos \theta$), la distancia entre la carga y el punto de observación es:
+    \begin{align*}
+        \abs{\mathbf{r} - \mathbf{r}^{\prime}} = \sqrt{r^{2} + a^{2} - 2 r a \cos \theta}
+    \end{align*}
+    \item \textbf{Factorización para la región $r < a$:} Para asegurar la convergencia de la serie en potencias de una cantidad menor que $1$, factorizamos el radio mayor $a$:
+    \begin{align*}
+        \abs{\mathbf{r} - \mathbf{r}^{\prime}} = a \sqrt{1 - 2 \left( \dfrac{r}{a} \right) \cos \theta + \left( \dfrac{r}{a} \right)^{2}}
+    \end{align*}
+    \item \textbf{Función generadora de los polinomios de Legendre:} Recordamos la definición de la función generadora para $|t| < 1$ y $x \in [-1, 1]$:
+    \begin{align*}
+        \dfrac{1}{\sqrt{1 - 2 x t + t^{2}}} = \nsum_{n=0}^{\infty} P_{n} (x) t^{n}
+    \end{align*}
+    \item \textbf{Sustitución:} Identificamos $t = r/a < 1$ y $x = \cos \theta$. Sustituyendo en la expresión del potencial obtenemos:
+    \begin{align*}
+        \varphi(r, \theta) = \dfrac{q}{4 \pi \epsilon_{0} a} \nsum_{n=0}^{\infty} \left( \dfrac{r}{a} \right)^{n} P_{n} (\cos \theta)
+    \end{align*}
+\end{enumerate}
+
+\subsubsection*{Ejercicio 1.1.2: Potencial térmico (Ecuación de Laplace) en dos esferas concéntricas.}
+\textbf{Enunciado:} Una esfera conductora de calor de radio $a$ tiene su hemisferio superior a temperatura $+T_{1}$ y el inferior a $-T_{1}$. Se encuentra dentro de otra esfera conductora de radio $b$ ($b > a$) mantenida a temperatura $T_{2}$. Calcula la temperatura: a) dentro de la esfera interior ($r < a$), b) entre las dos esferas ($a < r < b$), y c) fuera de la esfera exterior ($r > b$).
+
+\textbf{Solución:}
+En estado estacionario y sin fuentes de calor, la temperatura $T (r, \theta)$ satisface la ecuación de Laplace $\laplacian{T} = 0$. Debido a la simetría azimutal (independencia de $\phi$), la solución general en coordenadas esféricas es:
+\begin{align*}
+    T (r, \theta) = \nsum_{l=0}^{\infty} \left( A_{l} r^{l} + \dfrac{B_{l}}{r^{l+1}} \right) P_{l} (\cos \theta)
+\end{align*}
+Primero, expandimos la condición de frontera en $r = a$:
+\begin{align*}
+    f (\theta) = \begin{cases}
+        +T_1, & 0 \le \theta < \pi/2 \quad (0 < x \le 1), \\
+        -T_1, & \pi/2 < \theta \le \pi \quad (-1 \le x < 0),
+    \end{cases}
+\end{align*}
+donde $x = \cos \theta$. Como $f (x)$ es una función impar, solo sobreviven los coeficientes $c_{l}$ con $l$ impar ($l = 2 k + 1$):
+\begin{align*}
+    c_{l} = \dfrac{2 l + 1}{2} \scaleint{6ex}_{\bs -1}^{1} f (x) \, P_{l} (x) \dd{x} = (2 l + 1) \, T_{1} \scaleint{6ex}_{\bs 0}^{1} P_{l} (x) \dd{x}
+\end{align*}
+Usando la propiedad $(2 l + 1) P_{l} (x) = P^{\prime}_{l+1} (x) - P^{\prime}_{l-1} (x)$, la integral se evalúa directamente:
+\begin{align*}
+    \scaleint{6ex}_{\bs 0}^{1} (2 l + 1) \, P_{l} (x) \dd{x} = \Big[ P_{l+1} (x) - P_{l-1} (x) \Big]_{0}^{1} = \big( P_{l+1} (1) - P_{l-1} (1) \big) - \big( P_{l+1} (0) - P_{l-1} (0) \big)
+\end{align*}
+Como $P_{n} (1) = 1$ para todo $n$, el primer término se anula. Así:
+\begin{align*}
+    c_{l} = T_{1} \big( P_{l-1} (0) - P_{l+1} (0) \big)
+\end{align*}
+Para $l$ impar ($l = 2 k + 1$), usando $P_{2m} (0) = (-1)^{m} \dfrac{(2 m)!}{2^{2m}(m!)^{2}}$, se puede escribir explícitamente o dejar en términos de $c_{2k+1}$. Para los primeros términos: $c_{1} = \dfrac{3}{2} \,T_{1}$, $c_{3} = -\dfrac{7}{8} \, T_{1}$, $c_{5} = \dfrac{11}{16} \,T_{1}$.
+
+\medskip
+\noindent\textbf{a) Dentro de la esfera interior ($r < a$):}
+Para que $T$ sea finita en $r = 0$, debe cumplirse $B_{l} = 0$. Aplicando la condición en $r = a$, $T (a, \theta) = f (\theta)$:
+\begin{align*}
+    A_{l} \, a^{l} = c_{l} \implies A_{l} = \dfrac{c_l}{a^{l}}
+\end{align*}
+Por lo tanto:
+\begin{align*}
+    T_{\text{int}} (r, \theta) = \nsum_{k=0}^{\infty} c_{2k+1} \left( \dfrac{r}{a} \right)^{2k+1} P_{2k+1}(\cos \theta) = T_{1} \nsum_{k=0}^{\infty} \big[ P_{2k} (0) - P_{2k+2} (0) \big] \left(\frac{r}{a}\right)^{2k+1} P_{2k+1}(\cos\theta)
+\end{align*}
+
+\medskip
+\noindent\textbf{b) Región entre las dos esferas ($a < r < b$):}
+Aquí ambos términos $r^{l}$ y $r^{-(l+1)}$ son finitos. Planteamos las condiciones de frontera:
+\begin{itemize}
+    \item En $r = a$: $A_{l} \, a^{l} + B_{l} \, a^{-(l+1)} = c_{l}$ (para $l$ impar) y $0$ (para $l$ par).
+    \item En $r = b$: $A_{l} \, b^{l} + B_{l} \, b^{-(l+1)} = T_{2} \delta_{l,0}$ (ya que $P_{0} (\cos \theta) = 1$).
+\end{itemize}
+Resolvemos el sistema para cada caso:
+\begin{itemize}
+    \item \textbf{Para $l = 0$:} $A_{0} + \dfrac{B_{0}}{a} = 0$ y $A_{0} + \dfrac{B_{0}}{b} = T_{2}$. Restando ambas ecuaciones:
+    \begin{align*}
+        B_{0} \left( \dfrac{1}{b} - \dfrac{1}{a} \right) = T_{2} \implies B_{0} = \dfrac{a b T_{2}}{a - b}, \qquad A_{0} = -\dfrac{B_{0}}{a} = \dfrac{b T_{2}}{b - a}
+    \end{align*}
+    La contribución $l=0$ es: $\dfrac{b T_{2}}{b-a} \left( 1 - \dfrac{a}{r} \right)$.
+    \item \textbf{Para $l$ par ($l \ge 2$):} El sistema es homogéneo, por lo que $A_{l} = B_{l} = 0$.
+    \item \textbf{Para $l$ impar ($l = 2 k + 1$):} De la segunda ecuación, $B_{l} = -A_{l} \, b^{2l+1}$. Sustituyendo en la primera:
+    \begin{align*}
+        A_l \left( a^{l} - \dfrac{b^{2l+1}}{a^{l+1}} \right) = c_{l} \implies A_{l} = \dfrac{c_{l} a^{l+1}}{a^{2l+1} - b^{2l+1}}, \qquad B_{l} = \dfrac{c_{l} a^{l+1} b^{2l+1}}{b^{2l+1} - a^{2l+1}}
+    \end{align*}
+\end{itemize}
+Así, la temperatura en la región intermedia es:
+\begin{align*}
+    T_{\text{med}} (r, \theta) = \dfrac{b T_{2}}{b-a} \left( 1 - \dfrac{a}{r} \right) + \nsum_{k=0}^{\infty} c_{2k+1} \dfrac{a^{2k+2}}{b^{4k+3} - a^{4k+3}} \left( \dfrac{b^{4k+3}}{r^{2k+2}} - r^{2k+1} \right) P_{2k+1} (\cos \theta)
+\end{align*}
+
+\medskip
+\noindent\textbf{c) Fuera de la esfera exterior ($r > b$):}
+Para que la temperatura no diverja cuando $r \to \infty$, debe cumplirse $A_{l} = 0$ para $l \ge 1$ (y si suponemos $T \to 0$ en el infinito, también $A_{0} = 0$). La condición en $r = b$ es $T (b, \theta) = T_{2} = T_{2} P_{0} (\cos \theta)$, de donde:
+\begin{align*}
+    \dfrac{B_0}{b} = T_{2} \implies B_{0} = T_{2} b, \qquad B_{l} = 0 \text{ para } l \ge 1
+\end{align*}
+Por lo tanto:
+\begin{align*}
+    T_{\text{ext}} (r, \theta) = T_{2} \dfrac{b}{r}
+\end{align*}
+\emph{(Nota: si se impone la condición de temperatura ambiente constante $T (\infty) = T_{2}$, la solución simplemente sería $T_{\text{ext}} (r,\theta) = T_{2}$.)}
+
+\subsubsection*{Ejercicio 1.1.3: Expansión de polinomios en series de Legendre}
+Recordamos los primeros polinomios de Legendre:
+\begin{align*}
+    P_{0} (x) = 1, \qquad P_{1} (x) = x, \qquad P_{2} (x) = \dfrac{1}{2} (3 x^{2} - 1), \qquad P_{3} (x) = \dfrac{1}{2} (5 x^{3} - 3x)
+\end{align*}
+Despejando las potencias de $x$:
+\begin{align*}
+    1 = P_{0}(x), \qquad x = P_{1}(x), \qquad x^{2} = \dfrac{2}{3} P_{2}(x) + \dfrac{1}{3} P_{0} (x), \qquad x^{3} = \dfrac{2}{5} P_{3}(x) + \dfrac{3}{5} P_{1}(x)
+\end{align*}
+
+\textbf{a) $3 x^{2} + x - 1$:}
+\begin{align*}
+    3 x^{2} + x - 1 = 3 \left( \dfrac{2}{3} P_{2} (x) + \dfrac{1}{3} P_{0} (x) \right) + P_{1} (x) - P_{0} (x) = 2 P_{2} (x) + P_{1} (x)
+\end{align*}
+
+\textbf{b) $x - x^{3}$:}
+\begin{align*}
+    x - x^{3} = P_{1} (x) - \left( \dfrac{2}{5} P_{3} (x) + \dfrac{3}{5} P_{1} (x) \right) = \dfrac{2}{5} P_{1} (x) - \dfrac{2}{5} P_{3} (x)
+\end{align*}
+
+\subsection*{1.2. Funciones de Hermite}
+
+\subsubsection*{Ejercicio 1.2.1: Valor esperado de $x^2$ con polinomios de Hermite.}
+\textbf{Enunciado:} Demuestra que:
+\begin{align*}
+    I = \scaleint{6ex}_{\bs -\infty}^{\infty} x^{2} e^{-x^2} H_{n} (x) H_{n} (x) \dd{x} = \pi^{1/2} \, 2^{n} \, n! \left( n + \dfrac{1}{2} \right)
+\end{align*}
+
+\textbf{Solución:}
+\begin{enumerate}
+    \item \textbf{Relación de recurrencia:} Los polinomios de Hermite satisfacen:
+    \begin{align*}
+        2 x H_{n} (x) = H_{n+1} (x) + 2 n H_{n-1} (x) \implies x H_{n} (x) = \dfrac{1}{2} H_{n+1} (x) + n H_{n-1} (x)
+    \end{align*}
+    \item \textbf{Reescritura del integrando:} Escribimos $x^{2} H_{n} (x)^2 = \big( x \, H_{n} (x) \big)^{2}$:
+    \begin{align*}
+        I = \scaleint{6ex}_{\bs -\infty}^{\infty} e^{-x^2} \left( \dfrac{1}{2} H_{n+1} (x) + n H_{n-1} (x) \right)^2 \dd{x}
+    \end{align*}
+    \item \textbf{Desarrollo y ortogonalidad:} Al expandir el cuadrado, los términos cruzados con \break \hfill $H_{n+1} (x) H_{n-1} (x)$ se anulan por la relación de ortogonalidad:
+    \begin{align*}
+        \scaleint{6ex}_{\bs -\infty}^{\infty} e^{-x^2} H_{m} (x) H_{k} (x) \dd{x} = \sqrt{\pi}\, 2^{m} \, m! \, \delta_{m,k}
+    \end{align*}
+    Nos queda únicamente:
+    \begin{align*}
+        I = \dfrac{1}{4} \scaleint{6ex}_{\bs -\infty}^{\infty} e^{-x^2} [H_{n+1} (x)]^{2} \dd{x} + n^{2} \scaleint{6ex}_{\bs -\infty}^{\infty} e^{-x^2} [H_{n-1}(x)]^{2} \dd{x}
+    \end{align*}
+    \item \textbf{Evaluación:} Sustituimos la norma al cuadrado para $m = n+1$ y $m = n-1$:
+    \begin{align*}
+        I = \dfrac{1}{4} \sqrt{\pi} \, 2^{n+1} \, (n+1)! + n^{2} \sqrt{\pi} \, 2^{n-1} \, (n-1)!
+    \end{align*}
+    Factorizamos $\sqrt{\pi}\, 2^n n!$ en ambos términos:
+    \begin{align*}
+        I = \sqrt{\pi} \, 2^n \, n! \left[ \dfrac{2 (n+1)}{4} + \dfrac{n}{2} \right] = \sqrt{\pi} \, 2^{n} \, n! \left[ \dfrac{n+1}{2} + \dfrac{n}{2} \right] = \pi^{1/2} \, 2^{n} \, n! \left( n + \dfrac{1}{2} \right)
+    \end{align*}
+\end{enumerate}
+
+\subsection*{1.3. Funciones de Chebyshev}
+
+\subsubsection*{Ejercicio 1.3.1: Polinomios $T_{0}, T_{1}, T_{2}, T_{3}, T_{4}$ ajustados al intervalo $[-4, 6]$}
+Con $a = -4$ y $b = 6$, la transformación lineal $s = \dfrac{2 x - (a + b)}{b - a}$ es:
+\begin{align*}
+    s = \dfrac{2 x - (-4 + 6)}{6 - (-4)} = \dfrac{2 x - 2}{10} = \dfrac{x - 1}{5}.
+\end{align*}
+Usando la relación de recurrencia $T_{n+1}(s) = 2{s} T_{n} (s) - T_{n-1} (s)$ con $T_{0} (s) = 1$ y $T_{1} (s) = s$:
+\begin{align*}
+    T_{0} (s) &= 1 \implies T_{0}^{*} (x) = 1 \\[0.5em]
+    T_{1} (s) &= s \implies T_{1}^{*} (x) = \dfrac{x-1}{5} \\[0.5em]
+    T_{2} (s) &= 2 s^{2} - 1 \implies T_{2}^{*} (x) = 2 \left( \dfrac{x-1}{5} \right)^{2} - 1 = \dfrac{2 (x-1)^{2} - 25}{25} = \dfrac{2 x^{2} - 4 x - 23}{25} \\[0.5em]
+    T_{3} (s) &= 4 s^{3} - 3 s \implies T_{3}^{*} (x) = 4 \left( \dfrac{x-1}{5} \right)^{3} - 3 \left( \dfrac{x-1}{5} \right) = \dfrac{4 (x-1)^{3} - 75 (x - 1)}{125} =\\[0.5em]
+    &= \dfrac{4 x^{3} - 12 x^{2} - 63 x + 71}{125} \\[0.5em]
+    T_{4} (s) &= 8 s^{4} - 8 s^{2} + 1 \implies T_{4}^{*} (x) = 8 \left( \dfrac{x - 1}{5} \right)^{4} - 8 \left( \dfrac{x - 1}{5} \right)^{2} + 1 = \\[0.5em]
+    &= \dfrac{8 (x - 1)^{4} - 200 (x - 1)^{2} + 625}{625} = \dfrac{8 x^{4} - 32 x^{3} - 152 x^{2} + 368 x + 433}{625}
+\end{align*}
+
+\subsection*{1.4. Función hipergeométrica}
+
+\subsubsection*{Ejercicio 1.4.1: $T_{2n} (x) = (-1)^{n} {}_{2 }F_{1} \left( -n, n; \dfrac{1}{2}; x^{2} \right)$}
+\textbf{Solución:}
+El polinomio de Chebyshev de primer tipo satisface $T_{2n} (\cos \theta) = \cos (2 n \theta)$. Sea $x = \cos \theta$. La función $y = T_{2n} (x)$ satisface la ecuación diferencial de Chebyshev:
+\begin{align*}
+    (1 - x^{2}) \sderivada{y} - x \pderivada{y} + (2 n)^{2} y = 0
+\end{align*}
+Hacemos el cambio de variable $z = x^{2}$. Por la regla de la cadena:
+\begin{align*}
+    \pderivada{y} = 2 x \dv{y}{z}, \qquad \sderivada{y} = 4 z \dv[2]{y}{z} + 2 \dv{y}{z}
+\end{align*}
+Sustituyendo en la ecuación diferencial y dividiendo entre $4$:
+\begin{align*}
+    z (1 - z) \dv[2]{y}{z} + \left( \dfrac{1}{2} - z \right) \dv{y}{z} + n^{2} y = 0
+\end{align*}
+Comparando con la ecuación hipergeométrica de Gauss:
+\begin{align*}
+    z (1 - z) \dv[2]{y}{z} + \big[ c - (a + b + 1) z \big] \dv{y}{z} - a b \,y = 0
+\end{align*}
+identificamos $c = \dfrac{1}{2}$, $a + b + 1 = 1 \implies a + b = 0$, y $-a b = n^{2}$. Por lo tanto $a = -n$ y $b = n$.
+La solución regular en $z = 0$ es proporcional a ${}_{2} F_{1} \left( -n, n; \dfrac{1}{2}; x^{2} \right)$:
+\begin{align*}
+    T_{2n} (x) = C \, {}_{2} F_{1} \left( -n, n; \dfrac{1}{2}; x^{2} \right)
+\end{align*}
+Para hallar la constante $C$, evaluamos en $x = 0$ (donde $\theta = \pi/2$):
+\begin{align*}
+    T_{2n} (0) = \cos \left( 2 n \cdot \dfrac{\pi}{2} \right) = \cos (n \pi) = (-1)^{n}
+\end{align*}
+Como ${}_{2} F_{1} \left( -n, n; \dfrac{1}{2}; 0 \right) = 1$, concluimos $C = (-1)^{n}$. Por lo tanto:
+\begin{align*}
+    T_{2n} (x) = (-1)^{n} {}_{2} F_{1} \left( -n, n; \dfrac{1}{2}; x^{2} \right)
+\end{align*}
+
+\subsubsection*{Ejercicio 1.4.2: $x^{-1} U_{2n+1} (x) = (-1)^{n} (2n+2) {}_{2} F_{1} \left( -n, n+2; \dfrac{3}{2}; x^{2} \right)$}
+\textbf{Solución:}
+El polinomio de segundo tipo $U_{m} (x)$ satisface la ecuación diferencial:
+\begin{align*}
+    (1 - x^{2}) \sderivada{y} - 3 x \pderivada{y} + m (m + 2) y = 0
+\end{align*}
+Para $m = 2 n + 1$, $m (m + 2) = (2 n + 1)(2 n + 3)$. Definimos $w (x) = x^{-1} U_{2n+1} (x)$, es decir, $y = x \, w (x)$. Derivando:
+\begin{align*}
+    \pderivada{y} = x \pderivada{w} + w, \qquad \sderivada{y} = x \sderivada{w} + 2 \pderivada{w}
+\end{align*}
+Sustituyendo en la ecuación diferencial y simplificando:
+\begin{align*}
+    (1 - x^{2}) x \sderivada{w} + (2 - 5 x^{2}) \pderivada{w} + \big[ (2 n + 1)(2 n + 3) - 3 \big] x w = 0
+\end{align*}
+Notamos que $(2 n + 1)(2 n + 3) - 3 = 4 n^{2} + 8 n = 4 n(n + 2)$. Ahora hacemos el cambio de variable $z = x^{2}$ ($\pderivada{w} = 2 x \dv{w}{z}$, $\sderivada{w} = 4 z \dv[2]{w}{z} + 2 \dv{w}{z}$) y dividimos entre $4 x$:
+\begin{align*}
+    z (1 - z) \dv[2]{w}{z} + \left( \dfrac{3}{2} - 3 z \right) \dv{w}{z} + n (n + 2) w = 0
+\end{align*}
+Comparando con la ecuación hipergeométrica de Gauss, identificamos:
+\begin{align*}
+    c = \dfrac{3}{2}, \qquad a + b + 1 = 3 \implies a + b = 2, \qquad -a b = n(n+2)
+\end{align*}
+Las raíces son $a = -n$ y $b = n+2$. Así:
+\begin{align*}
+    x^{-1} U_{2n+1} (x) = C \, {}_{2} F_{1} \left( -n, n + 2; \dfrac{3}{2}; x^{2} \right)
+\end{align*}
+Para determinar $C$, tomamos el límite $x \to 0$ ($\theta \to \pi/2$) usando $U_{2n+1} (\cos\theta) = \dfrac{\sin((2n+2) \theta)}{\sin \theta}$ y la regla de L'Hôpital:
+\begin{align*}
+    C &= \lim_{x\to 0} \dfrac{U_{2n+1} (x)}{x} = \lim_{\theta\to \pi/2} \dfrac{\sin((2n+2) \theta)}{\sin\theta \cos\theta} = \lim_{\theta\to \pi/2} \dfrac{(2n+2) \cos((2n+2)\theta)}{\cos(2 \theta)} = \\[0.5em]
+    &= \dfrac{(2 n + 2)(-1)^{n+1}}{-1} = (-1)^{n} (2 n + 2)
+\end{align*}
+Por lo tanto:
+\begin{align*}
+    x^{-1} U_{2n+1} (x) = (-1)^{n} (2 n + 2) \, {}_{2} F_{1} \left( -n, n+2; \dfrac{3}{2}; x^{2} \right)
+\end{align*}
+
+\section*{2. Transformadas Integrales}
+
+\subsection*{2.1. Transformadas de Fourier}
+
+\subsubsection*{Ejercicio 2.1.1: Transformada de Fourier de $f(x) = 1 - x^2$ ($|x|\le 1$)}
+Usando la convención de la transformada de Fourier en su forma simétrica o no simétrica (usaremos $F (k) = \dfrac{1}{\sqrt{2 \pi}} \scaleint{6ex}_{\bs -\infty}^{\infty} f (x) e^{ikx} \dd{x}$):
+\begin{align*}
+    F (k) = \dfrac{1}{\sqrt{2 \pi}} \scaleint{6ex}_{\bs -1}^{1} (1 - x^{2}) e^{ikx} \dd{x}
+\end{align*}
+Como $f (x)$ es una función par, la parte seno se anula y nos queda el doble de la integral en $[0, 1]$:
+\begin{align*}
+    F (k) = \sqrt{\dfrac{2}{\pi}} \scaleint{6ex}_{\bs 0}^{1} (1 - x^{2}) \cos (kx) \dd{x}
+\end{align*}
+Integramos por partes dos veces ($u = 1 - x^{2}$, $\dd{v} = \cos (kx) \dd{x} \implies \dd{u} = -2 x \dd{x}$, $v = \dfrac{\sin (kx)}{k}$):
+\begin{align*}
+    \scaleint{6ex}_{\bs 0}^{1} (1 - x^{2}) \cos (kx) \dd{x} = \left[ (1 - x^{2}) \dfrac{\sin (kx)}{k} \right]_{0}^{1} + \dfrac{2}{k} \scaleint{6ex}_{\bs 0}^{1} x \sin (kx) \dd{x}
+\end{align*}
+El término de frontera es cero. Integrando por partes nuevamente ($u = x$, $\dd{v} = \sin(kx) \dd{x}$):
+\begin{align*}
+    \dfrac{2}{k} \left( \left[ -\dfrac{x \cos (kx)}{k} \right]_{0}^{1} + \dfrac{1}{k} \scaleint{6ex}_{\bs 0}^{1} \cos (kx) \dd{x} \right) = \dfrac{2}{k} \left( -\dfrac{\cos k}{k} + \dfrac{\sin k}{k^{2}} \right) = 2 \dfrac{\sin k - k \cos k}{k^{3}}
+\end{align*}
+Así, la transformada de Fourier es:
+\begin{align*}
+    F (k) = 2 \sqrt{\dfrac{2}{\pi}} \dfrac{\sin k - k \cos k}{k^{3}}
+\end{align*}
+
+\noindent
+\textbf{Evaluación de la integral:}
+Aplicamos la transformada inversa $f (x) = \dfrac{1}{\sqrt{2 \pi}} \scaleint{6ex}_{\bs -\infty}^{\infty} F (k) e^{-ikx} \dd{k}$:
+\begin{align*}
+    f (x) = \dfrac{2}{\pi} \scaleint{6ex}_{\bs -\infty}^{\infty} \dfrac{\sin k - k \cos k}{k^{3}} \cos (kx) \dd{k} = \dfrac{4}{\pi} \scaleint{6ex}_{\bs 0}^{\infty} \dfrac{\sin k - k \cos k}{k^{3}} \cos (kx) \dd{k}
+\end{align*}
+Evaluamos en $x = \dfrac{1}{2}$, donde $f (1/2) = 1 - (1/2)^{2} = \dfrac{3}{4}$:
+\begin{align*}
+    \dfrac{3}{4} = \dfrac{4}{\pi} \scaleint{6ex}_{\bs 0}^{\infty} \dfrac{\sin k - k \cos k}{k^{3}} \cos \left( \dfrac{k}{2} \right) \dd{k} \implies \scaleint{6ex}_{\bs 0}^{\infty} \dfrac{\sin k - k \cos k}{k^{3}} \cos \left( \dfrac{k}{2} \right) \dd{k} = \dfrac{3 \pi}{16}
+\end{align*}
+La integral solicitada tiene el signo opuesto en el numerador ($k \cos k - \sin k$), por lo que:
+\begin{align*}
+    \scaleint{6ex}_{\bs 0}^{\infty} \dfrac{x \cos x - \sin x}{x^{3}} \cos \left( \dfrac{x}{2} \right) \dd{x} = - \dfrac{3 \pi}{16}
+\end{align*}
+
+\subsubsection*{Ejercicio 2.1.2: Relación de Parseval para transformadas seno de Fourier.}
+Dadas $g (x) = e^{-ax}$ y $f (x) = 1$ para $0 < x < a$ ($0$ para $x > a$), calculamos sus transformadas seno de Fourier:
+\begin{align*}
+    F_{s} (t) = \sqrt{\dfrac{2}{\pi}} \scaleint{6ex}_{\bs 0}^{a} \sin (tx) \dd{x} = \sqrt{\dfrac{2}{\pi}} \left[ -\dfrac{\cos (tx)}{t} \right]_{0}^{a} = \sqrt{\dfrac{2}{\pi}} \dfrac{1 - \cos (at)}{t}
+\end{align*}
+No obstante, el integrando pedido contiene $\sin (at)$ y $a^{2} + t^{2}$, lo cual corresponde exactamente al producto de la transformada \textbf{seno} de $f$ y la transformada \textbf{seno} de $g$, o bien de sus transformadas \textbf{coseno}. Calculemos las transformadas \textbf{coseno} de Fourier:
+\begin{align*}
+    F_{c} (t) = \sqrt{\dfrac{2}{\pi}} \scaleint{6ex}_{\bs 0}^{a} \cos (tx) \dd{x} = \sqrt{\dfrac{2}{\pi}} \dfrac{\sin(at)}{t}
+\end{align*}
+
+\begin{align*}
+    G_{c} (t) = \sqrt{\dfrac{2}{\pi}} \scaleint{6ex}_{\bs 0}^{\infty} e^{-ax} \cos (tx) \dd{x} = \sqrt{\dfrac{2}{\pi}} \dfrac{a}{a^{2} + t^{2}}
+\end{align*}
+Aplicando la relación de Parseval para transformadas coseno de Fourier:
+\begin{align*}
+    \scaleint{6ex}_{\bs 0}^{\infty} F_{c} (t) \, G_{c} (t) \dd{t} = \scaleint{6ex}_{\bs 0}^{\infty} f (x) g (x) \dd{x}
+\end{align*}
+Sustituyendo en ambos lados:
+\begin{align*}
+    \dfrac{2}{\pi} \scaleint{6ex}_{\bs 0}^{\infty} \dfrac{\sin (a t)}{t} \cdot \dfrac{a}{a^{2} + t^{2}} \dd{t} = \scaleint{6ex}_{\bs 0}^{a} e^{-ax} \dd{x} = \left[ -\dfrac{e^{-ax}}{a} \right]_{0}^{a} = \dfrac{1 - e^{-a^{2}}}{a}
+\end{align*}
+Dividiendo ambos lados entre $\dfrac{2 a}{\pi}$:
+\begin{align*}
+    \scaleint{6ex}_{\bs 0}^{\infty} \dfrac{\sin (a t)}{t (a^{2} + t^{2})} \dd{t} = \dfrac{\pi}{2} \dfrac{1 - \exp(-a^{2})}{a^{2}}
+\end{align*}
+
+\subsection*{2.2. Transformada de Laplace.}
+
+\subsubsection*{Ejercicio 2.2.1: Transformada de Laplace de una función escalón desplazada.}
+
+\begin{align*}
+    f (t) = \begin{cases}
+        0, & 0 < t < 1, \\
+        (t - 1)^{2}, & t > 1
+    \end{cases}
+\end{align*}
+En términos de la función escalón unitario de Heaviside $u(t-a)$, escribimos $f(t) = (t-1)^2 u(t-1)$.
+Aplicamos el segundo teorema de traslación: $\mathcal{L} \{ g (t - a) u (t - a) \} = e^{-as} \mathcal{L} \{g (t) \}$.
+Aquí $a = 1$ y $g (t) = t^{2}$, cuya transformada de Laplace es $\mathcal{L} \{ t^{2} \} = \dfrac{2!}{s^{3}} = \dfrac{2}{s^{3}}$. Por lo tanto:
+\begin{align*}
+    \mathcal{L} \{ f (t) \} = \dfrac{2 e^{-s}}{s^{3}}
+\end{align*}
+
+\subsubsection*{Ejercicio 2.2.2: Ecuación diferencial con Transformada de Laplace.}
+Resolvemos $\sderivada{x} (t) + 9 x (t) = \cos (2t)$ con $x (0) = 1$ y $x(\pi/2) = -1$.
+Sea $\pderivada{x} (0) = A$ una constante por determinar. Aplicamos la transformada de Laplace a toda la ecuación:
+\begin{align*}
+    \big[ s^{2} X (s) - s x(0) - \pderivada{x} (0) \big] + 9 X (s) = \dfrac{s}{s^{2} + 4}
+\end{align*}
+Sustituyendo $x(0) = 1$ y $\pderivada{x}(0) = A$:
+\begin{align*}
+    (s^{2} + 9) X (s) = s + A + \dfrac{s}{s^{2} + 4} \implies X (s) = \dfrac{s}{s^{2} + 9} + \dfrac{A}{s^{2} + 9} + \dfrac{s}{(s^{2} + 4)(s^{2} + 9)}
+\end{align*}
+Separamos el último término en fracciones parciales:
+\begin{align*}
+    \dfrac{s}{(s^{2} + 4)(s^{2} + 9)} = \dfrac{1}{5} \left( \dfrac{s}{s^{2} + 4} - \dfrac{s}{s^{2} + 9} \right)
+\end{align*}
+Sustituyendo en $X (s)$ y agrupando términos semejantes:
+\begin{align*}
+    X (s) = \dfrac{4}{5} \dfrac{s}{s^{2} + 9} + \dfrac{A}{3} \dfrac{3}{s^{2} + 9} + \dfrac{1}{5} \dfrac{s}{s^{2} + 4}
+\end{align*}
+Aplicando la transformada inversa de Laplace:
+\begin{align*}
+    x (t) = \dfrac{4}{5} \cos (3t) + \dfrac{A}{3} \sin (3t) + \dfrac{1}{5} \cos (2t)
+\end{align*}
+Finalmente, determinamos $A$ usando la segunda condición $x(\pi/2) = -1$:
+\begin{align*}
+    x \left( \dfrac{\pi}{2} \right) = \dfrac{4}{5} \cos \left( \dfrac{3\pi}{2} \right) + \dfrac{A}{3} \sin \left( \dfrac{3\pi}{2} \right) + \dfrac{1}{5} \cos (\pi) = 0 - \dfrac{A}{3} - \dfrac{1}{5} = -1
+\end{align*}
+Despejando $A$:
+\begin{align*}
+    -\dfrac{A}{3} = -\dfrac{4}{5} \implies \dfrac{A}{3} = \dfrac{4}{5}
+\end{align*}
+Por lo tanto, la solución particular es:
+\begin{align*}
+    x (t) = \dfrac{4}{5} \cos (3t) + \dfrac{4}{5} \sin (3t) + \dfrac{1}{5} \cos (2t)
+\end{align*}
+
+\end{document}
